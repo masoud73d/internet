@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دایره‌المعارف تعاملی اینترنت، شبکه و امنیت</title>
+  <style>
+    :root {
+      --bg: #050b14;
+      --bg-grid: rgba(0, 229, 255, 0.04);
+      --surface: rgba(13, 25, 45, 0.92);
+      --card-border: rgba(0, 229, 255, 0.22);
+      --cyan: #00e5ff;
+      --emerald: #00e676;
+      --purple: #b388ff;
+      --amber: #ffab40;
+      --red: #ff5252;
+      --text: #eaf6ff;
+      --muted: #93aec9;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
+        radial-gradient(circle at 20% 0%, rgba(0, 229, 255, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 100%, rgba(179, 136, 255, 0.12), transparent 45%);
+      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+      color: var(--text);
+      line-height: 1.9;
+      padding-bottom: 85px;
+      min-height: 100vh;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    header {
+      padding: 32px 18px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--card-border);
+      background: linear-gradient(180deg, rgba(0, 40, 70, 0.65), rgba(5, 11, 20, 0.92));
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--cyan);
+      font-size: 0.78rem;
+      margin-bottom: 12px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+
+    header h1 {
+      font-size: clamp(1.3rem, 4.5vw, 2.1rem);
+      background: linear-gradient(90deg, var(--cyan), #ffffff, var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: clamp(0.85rem, 2.5vw, 0.98rem);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Custom Dropdown */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(5, 11, 20, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .dropdown-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .dropdown-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(179, 136, 255, 0.12));
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.16);
+    }
+
+    .dropdown-btn-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .dropdown-caret {
+      transition: transform 0.25s ease;
+      font-size: 0.78rem;
+    }
+
+    .dropdown-wrap.open .dropdown-caret {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      left: 0;
+      background: rgba(8, 17, 32, 0.99);
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 90;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+
+    .dropdown-wrap.open .dropdown-menu { display: flex; }
+
+    .dropdown-group-label {
+      font-size: 0.73rem;
+      color: var(--muted);
+      padding: 7px 10px 3px;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--cyan);
+    }
+
+    .dropdown-item.active {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(0, 178, 255, 0.14));
+      border-color: rgba(0, 229, 255, 0.5);
+      color: var(--cyan);
+      font-weight: bold;
+    }
+
+    .dropdown-tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 230, 118, 0.14);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 22px auto;
+      padding: 0 14px;
+    }
+
+    .section { display: none; animation: fadeUp 0.3s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h2 {
+      color: var(--cyan);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.16);
+      padding-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: #dbeafe;
+      margin-bottom: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+    }
+
+    .detail-card {
+      background: rgba(5, 11, 20, 0.78);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 8px;
+    }
+
+    .card-title {
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.02rem;
+    }
+
+    .simple-note {
+      background: rgba(0, 229, 255, 0.07);
+      border-right: 3px solid var(--cyan);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      color: #d8f3ff;
+    }
+
+    .detail-list {
+      padding-right: 18px;
+      font-size: 0.88rem;
+      color: #cfe4f7;
+    }
+
+    .detail-list li { margin-bottom: 6px; }
+    .detail-list strong { color: #fff; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: bold;
+    }
+    .b-green { background: rgba(0, 230, 118, 0.18); color: var(--emerald); }
+    .b-cyan { background: rgba(0, 229, 255, 0.18); color: var(--cyan); }
+    .b-amber { background: rgba(255, 171, 64, 0.18); color: var(--amber); }
+    .b-red { background: rgba(255, 82, 82, 0.18); color: var(--red); }
+
+    .speed-pill {
+      background: rgba(179, 136, 255, 0.18);
+      color: var(--purple);
+      border: 1px solid rgba(179, 136, 255, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      direction: ltr;
+    }
+
+    .timeline {
+      position: relative;
+      padding-right: 22px;
+      border-right: 2px solid var(--cyan);
+      margin-top: 10px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 16px;
+      background: rgba(5, 11, 20, 0.65);
+      border: 1px solid rgba(0, 229, 255, 0.15);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.9rem;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      right: -29px;
+      top: 17px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .tl-year {
+      color: var(--emerald);
+      font-weight: bold;
+      font-size: 0.87rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .step-card {
+      background: linear-gradient(135deg, rgba(15, 29, 51, 0.92), rgba(5, 11, 20, 0.92));
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-right: 4px solid var(--cyan);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--cyan);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.79rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+
+    table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.12);
+    }
+
+    th {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    code {
+      background: #020812;
+      color: var(--cyan);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      direction: ltr;
+      display: inline-block;
+      font-size: 0.84rem;
+      border: 1px solid rgba(0, 229, 255, 0.2);
+    }
+
+    .search-input {
+      width: 100%;
+      background: #020812;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .sim-controls { flex-direction: row; }
+    }
+
+    .sim-controls input,
+    .sim-controls select {
+      flex: 1;
+      background: #020812;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .btn-sim {
+      background: linear-gradient(135deg, var(--emerald), #00b248);
+      color: #031f0f;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    @media (min-width: 760px) {
+      .flow { flex-direction: row; justify-content: center; }
+      .arrow { transform: rotate(90deg); }
+    }
+
+    .node {
+      width: 100%;
+      max-width: 220px;
+      background: rgba(5, 11, 20, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .node.active-step { border-color: var(--emerald); box-shadow: 0 0 18px rgba(0, 230, 118, 0.35); }
+    .node.vpn-step { border-color: var(--cyan); box-shadow: 0 0 18px rgba(0, 229, 255, 0.4); }
+
+    .arrow { color: var(--cyan); font-size: 1.25rem; }
+
+    .log-box {
+      background: #02060e;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: Consolas, monospace;
+      font-size: 0.86rem;
+      color: #b3f3ff;
+      min-height: 95px;
+      line-height: 1.9;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 20px 14px;
+      border-top: 1px solid rgba(0, 229, 255, 0.12);
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-top">
+      <span class="pulse-dot"></span>
+      دایره‌المعارف تعاملی اینترنت، شبکه و امنیت
+    </div>
+    <h1>سفر داده در اینترنت: توضیح ساده، کامل و کاربردی</h1>
+    <p>هر بخش با مثال روزمره، جزئیات فنی، مزایا و محدودیت‌ها توضیح داده شده تا بدون ابهام قابل درک باشد.</p>
+  </header>
+
+  <nav>
+    <div class="dropdown-wrap" id="sectionDropdown">
+      <button type="button" class="dropdown-btn" onclick="toggleDropdown(event)" aria-expanded="false">
+        <span class="dropdown-btn-right">
+          <span>☰</span>
+          <span id="currentSectionLabel">تاریخچه و معنی</span>
+        </span>
+        <span class="dropdown-caret">▼</span>
+      </button>
+
+      <div class="dropdown-menu" role="menu">
+        <div class="dropdown-group-label">بنیان و زیرساخت</div>
+        <button type="button" class="dropdown-item active" data-tab="history" onclick="selectTab('history')">
+          <span>تاریخچه و معنی</span><span class="dropdown-tag">مبدا</span>
+        </button>
+        <button type="button" class="dropdown-item" data-tab="journey" onclick="selectTab('journey')">
+          <span>مسیر اینترنت تا ایران</span><span class="dropdown-tag">مسیر</span>
+        </button>
+        <button type="button" class="dropdown-item" data-tab="access-models" onclick="selectTab('access-models')">
+          <span>مدل‌های دریافت و موبایل</span><span class="dropdown-tag">G - 6G</span>
+        </button>
+
+        <div class="dropdown-group-label">ارتباط، آدرس‌دهی و امنیت</div>
+        <button type="button" class="dropdown-item" data-tab="crypto" onclick="selectTab('crypto')">
+          <span>بسته‌ها و رمزنگاری</span><span class="dropdown-tag">TLS/AES</span>
+        </button>
+        <button type="button" class="dropdown-item" data-tab="ip-dns" onclick="selectTab('ip-dns')">
+          <span>IP، DNS و پورت‌ها</span><span class="dropdown-tag">v4/v6</span>
+        </button>
+        <button type="button" class="dropdown-item" data-tab="vpn-proxy" onclick="selectTab('vpn-proxy')">
+          <span>VPN، Proxy و پروتکل‌ها</span><span class="dropdown-tag">تونل</span>
+        </button>
+
+        <div class="dropdown-group-label">مرجع و آزمایشگاه</div>
+        <button type="button" class="dropdown-item" data-tab="glossary" onclick="selectTab('glossary')">
+          <span>فرهنگ اصطلاحات</span><span class="dropdown-tag">واژه‌نامه</span>
+        </button>
+        <button type="button" class="dropdown-item" data-tab="simulator" onclick="selectTab('simulator')">
+          <span>شبیه‌ساز تعاملی</span><span class="dropdown-tag">زنده</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 1. HISTORY -->
+    <section id="history" class="section active">
+      <div class="card">
+        <h2>🌐 معنی کلمه «اینترنت» چیست؟</h2>
+        <div class="simple-note">به زبان ساده: اینترنت مثل «شبکه بزرگراه‌ها» بین میلیون‌ها شهر و ساختمان است؛ نه یک کامپیوتر مرکزی که همه‌چیز داخلش باشد.</div>
+        <p>واژه <span class="ltr">Internet</span> کوتاه‌شده عبارت <span class="ltr">Interconnected Networks</span> به معنای <strong>شبکه‌های به‌هم‌پیوسته</strong> است. هر شبکه کوچک (خانه، دانشگاه، بانک یا دیتاسنتر) با زبان مشترکی به نام <span class="ltr">TCP/IP</span> به بقیه وصل می‌شود تا بتوانند پیام و فایل ردوبدل کنند.</p>
+      </div>
+
+      <div class="card">
+        <h2>⏳ تاریخچه و پیشرفت اینترنت</h2>
+        <div class="timeline">
+          <div class="tl-item"><span class="tl-year">۱۹۶۹ — ARPANET</span>پروژه‌ای که ۴ دانشگاه آمریکا را به هم وصل کرد تا در صورت قطعی یک مسیر، پیام از مسیر دیگر برسد.</div>
+          <div class="tl-item"><span class="tl-year">۱۹۸۳ — TCP/IP</span>استاندارد شدن پروتکل‌های ارسال بسته و آدرس‌دهی؛ از این سال شبکه جهانی واقعی شکل گرفت.</div>
+          <div class="tl-item"><span class="tl-year">۱۹۸۹ تا ۱۹۹۱ — وب جهانی (WWW)</span>تیم برنرز لی سیستم صفحات لینک‌دار (HTML/HTTP) را ساخت تا مردم عادی راحت‌تر از اینترنت استفاده کنند.</div>
+          <div class="tl-item"><span class="tl-year">۱۹۹۳ (۱۳۷۲) — ورود به ایران</span>نخستین اتصال اینترنت ایران از طریق پژوهشگاه دانش‌های بنیادی (IPM) راه‌اندازی شد.</div>
+          <div class="tl-item"><span class="tl-year">دهه ۲۰۰۰ — وب ۲.۰ و موبایل</span>کاربران فقط خواننده نبودند؛ شبکه‌های اجتماعی، ویدیو، ADSL و اینترنت همراه همه‌گیر شد.</div>
+          <div class="tl-item"><span class="tl-year">دهه ۲۰۱۰ به بعد — فیبر نوری و ابر</span>سرعت‌ها جهش کرد، امنیت HTTPS/TLS استاندارد شد و سرویس‌های ابری و استریم جایگزین فایل‌های محلی شدند.</div>
+          <div class="tl-item"><span class="tl-year">عصر حاضر — 6G، ماهواره و AI</span>ترکیب هوش مصنوعی با شبکه، اینترنت ماهواره‌ای مدار پایین و کاهش چشمگیر تاخیر.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. JOURNEY -->
+    <section id="journey" class="section">
+      <div class="card">
+        <h2>🛰️ مسیر کامل اینترنت تا دست شما در ایران</h2>
+        <div class="step-card">
+          <span class="step-num">۱. کابل‌های زیردریایی و Tier 1</span>
+          <p>بخش اصلی اینترنت بین کشورها از کف اقیانوس‌ها با کابل‌های فیبر نوری منتقل می‌شود؛ چون نور در فیبر بسیار سریع‌تر و پایدارتر از ماهواره است.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">۲. نقاط تبادل (IXP) و BGP</span>
+          <p>مراکز تبادل ترافیک مثل پل ارتباطی بین شبکه‌ها عمل می‌کنند و پروتکل BGP کوتاه‌ترین مسیر را برای بسته‌ها انتخاب می‌کند.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">۳. دروازه ورودی ایران (TIC)</span>
+          <p>ترافیک بین‌المللی از مسیرهای زمینی و دریایی وارد شبکه مادر کشور می‌شود و مدیریت و توزیع ظرفیت در آن انجام می‌گیرد.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">۴. اپراتورها و دیتاسنترها</span>
+          <p>ظرفیت بین شرکت‌های اینترنت ثابت، اپراتورهای موبایل و سرورهای داخلی تقسیم می‌شود تا سایت‌های داخلی سریع‌تر باز شوند.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">۵. خط دسترسی تا محله شما</span>
+          <p>از مرکز مخابرات یا دکل به سمت شما می‌آید: سیم مسی (ADSL/VDSL)، فیبر نوری (FTTH) یا امواج رادیویی موبایل (BTS).</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">۶. مودم و NAT خانگی</span>
+          <p>مودم اینترنت را با Wi-Fi یا کابل به گوشی و لپ‌تاپ می‌رساند و با NAT چند دستگاه را پشت یک IP عمومی مدیریت می‌کند.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ACCESS MODELS & MOBILE -->
+    <section id="access-models" class="section">
+      <div class="card">
+        <h2>🔌 انواع مدل‌های دریافت اینترنت</h2>
+        <div class="grid-2">
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">Dial-Up (دایال‌آپ)</span><span class="speed-pill">تا 56 Kbps</span></div>
+            <div class="simple-note">اتصال با خط تلفن قدیمی و صدای شماره‌گیری؛ امروز فقط جنبه تاریخی دارد.</div>
+            <ul class="detail-list"><li><strong>سال/بستر:</strong> دهه ۱۹۹۰ روی سیم تلفن آنالوگ.</li><li><strong>نقطه ضعف:</strong> سرعت بسیار پایین و اشغال شدن خط.</li></ul>
+          </div>
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">ADSL / VDSL</span><span class="speed-pill">1 - 100 Mbps</span></div>
+            <div class="simple-note">استفاده از فرکانس‌های خالی سیم تلفن برای اینترنت دائمی بدون قطع شدن مکالمه.</div>
+            <ul class="detail-list"><li><strong>سال/بستر:</strong> از اواخر دهه ۱۹۹۰ روی مس.</li><li><strong>نقطه ضعف:</strong> افت سرعت با فاصله زیاد از مرکز مخابرات یا کافو.</li></ul>
+          </div>
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">Point-to-Point (نقطه‌به‌نقطه)</span><span class="speed-pill">10 Mbps - 10+ Gbps</span></div>
+            <div class="simple-note">خط ارتباطی مستقیم و اختصاصی بین دو نقطه (مثلاً دکل تا شرکت) بدون اشتراک با بقیه.</div>
+            <ul class="detail-list"><li><strong>کاربرد:</strong> سازمان‌ها، شعبه‌ها و لینک‌های رادیویی/لیزری.</li><li><strong>مزیت:</strong> تاخیر پایین و پایداری بالا.</li></ul>
+          </div>
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">مودم همراه</span><span class="speed-pill">تا چند Gbps</span></div>
+            <div class="simple-note">دریافت اینترنت موبایل و تبدیل آن به Wi-Fi قابل حمل برای سفر یا محل‌های بی‌کابل.</div>
+            <ul class="detail-list"><li><strong>مزیت:</strong> جابه‌جایی آسان و نصب فوری.</li><li><strong>محدودیت:</strong> وابستگی به پوشش دکل و ترافیک سلولی.</li></ul>
+          </div>
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">فیبر نوری (FTTH)</span><span class="speed-pill">100 Mbps - 10+ Gbps</span></div>
+            <div class="simple-note">انتقال داده با نور داخل تار شیشه‌ای؛ بهترین گزینه برای سرعت بالا و پینگ پایین.</div>
+            <ul class="detail-list"><li><strong>مزیت:</strong> مصونیت از نویز برق و آپلود/دانلود قدرتمند.</li><li><strong>محدودیت:</strong> نیاز به کابل‌کشی زیرساختی تا ساختمان.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📶 انواع اینترنت‌های موبایلی (G تا 6G)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>نسل</th><th>سال انتشار</th><th>سرعت تقریبی</th><th>توضیح ساده و کاربرد</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1G</strong></td><td>~۱۹۸۰</td><td>تا 2.4 Kbps</td><td>تماس صوتی آنالوگ اولیه؛ عملاً بدون اینترنت مدرن.</td></tr>
+              <tr><td><strong>G (2G/GSM)</strong></td><td>۱۹۹۱</td><td>40 - 100 Kbps</td><td>پیامک (SMS) و تبادل داده‌های متنی بسیار سبک.</td></tr>
+              <tr><td><strong>E (EDGE)</strong></td><td>۲۰۰۳</td><td>تا 200 - 384 Kbps</td><td>نسخه بهبودیافته GSM برای ایمیل و صفحات ساده.</td></tr>
+              <tr><td><strong>3G</strong></td><td>۲۰۰۱</td><td>384 Kbps - 2 Mbps</td><td>آغاز وب‌گردی واقعی روی گوشی و تماس تصویری اولیه.</td></tr>
+              <tr><td><strong>H (HSDPA)</strong></td><td>۲۰۰۵</td><td>تا 7.2 - 14.4 Mbps</td><td>افزایش محسوس سرعت دانلود نسبت به 3G پایه.</td></tr>
+              <tr><td><strong>H+ (HSPA+)</strong></td><td>۲۰۰۸ - ۲۰۰۹</td><td>تا 21 - 42 Mbps</td><td>تاخیر کمتر و پایداری بهتر قبل از فراگیر شدن 4G.</td></tr>
+              <tr><td><strong>4G / LTE</strong></td><td>۲۰۰۹ - ۲۰۱۰</td><td>100 Mbps - 1 Gbps</td><td>مبتنی بر IP؛ مناسب ویدیو HD، شبکه‌های اجتماعی و بازی.</td></tr>
+              <tr><td><strong>5G</strong></td><td>۲۰۱۹ - ۲۰۲۰</td><td>1 - 10 Gbps</td><td>تاخیر چند میلی‌ثانیه‌ای، IoT صنعتی و استریم 4K/8K.</td></tr>
+              <tr><td><strong>6G</strong></td><td>~۲۰۳۰</td><td>تا 100+ Gbps (نظری)</td><td>در حال پژوهش؛ ادغام AI، فرکانس‌های بالا و ماهواره.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CRYPTO -->
+    <section id="crypto" class="section">
+      <div class="card">
+        <h2>📦 تحویل بسته‌های داده و رمزنگاری</h2>
+        <div class="grid-2">
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">TCP در برابر UDP</span><span class="badge b-cyan">تحویل بسته</span></div>
+            <div class="simple-note">TCP مثل پست سفارشی است (همه برگه‌ها سالم و مرتب می‌رسند)؛ UDP مثل پخش رادیو است (سرعت مهم‌تر از تکرار است).</div>
+            <ul class="detail-list"><li><strong>TCP:</strong> مناسب وب، ایمیل و دانلود فایل.</li><li><strong>UDP:</strong> مناسب تماس صوتی، بازی آنلاین، استریم و DNS.</li></ul>
+          </div>
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">SSL / TLS (HTTPS)</span><span class="badge b-green">امنیت وب</span></div>
+            <div class="simple-note">قفل امنیتی بین مرورگر و سایت که جلوی خواندن یا تغییر اطلاعات در میانه راه را می‌گیرد.</div>
+            <ul class="detail-list"><li><strong>متقارن (AES-256):</strong> رمزنگاری سریع بدنه داده با کلید مشترک.</li><li><strong>نامتقارن (RSA/ECC) و هش (SHA):</strong> احراز هویت و تایید سلامت بسته.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. IP, DNS, PORTS -->
+    <section id="ip-dns" class="section">
+      <div class="card">
+        <h2>🔢 IPv4 و IPv6، DNS و پورت‌ها</h2>
+        <div class="simple-note">مثال ساده: IP آدرس ساختمان است، DNS دفترچه تلفن است که نام سایت را به IP تبدیل می‌کند، و پورت شماره واحد داخل ساختمان است.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>موضوع</th><th>توضیح ساده</th><th>مثال / پورت</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>IPv4</strong></td><td>آدرس ۳۲ بیتی؛ به دلیل کمبود آدرس از NAT استفاده می‌کند.</td><td><code>192.168.1.1</code></td></tr>
+              <tr><td><strong>IPv6</strong></td><td>آدرس ۱۲۸ بیتی با فضای تقریباً نامحدود و پشتیبانی داخلی از IPsec.</td><td><code>2001:0db8::8a2e:0370</code></td></tr>
+              <tr><td><strong>DNS</strong></td><td>ترجمه زیردامنه + نام اصلی + TLD به IP عددی.</td><td>پورت <code>53</code></td></tr>
+              <tr><td><strong>HTTP / HTTPS</strong></td><td>وب عادی و وب امن رمزنگاری‌شده (پورت 443 برای SSTP هم هست).</td><td><code>80</code> و <code>443</code></td></tr>
+              <tr><td><strong>SOCKS / OpenVPN</strong></td><td>پروکسی ساکس و تونل پیش‌فرض OpenVPN (قابل تغییر به سایر پورت‌ها).</td><td><code>1080</code> و <code>1194</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VPN, PROXY & PROTOCOLS -->
+    <section id="vpn-proxy" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🛡️ VPN چیست؟</h2>
+          <p>VPN با پروتکل‌هایی مثل <strong>PPTP</strong> و <strong>L2TP</strong> (و پروتکل‌های مدرن‌تر مثل OpenVPN و WireGuard) یک شبکه مجازی ایجاد می‌کند. ابزار شبکه است و برای ارتباط امن و رمزنگاری کل ترافیک به‌کار می‌رود.</p>
+        </div>
+        <div class="card">
+          <h2>🔀 Proxy و SOCKS چیست؟</h2>
+          <p>Proxy با <strong>HTTPS</strong> و <strong>SOCKS</strong> ارتباط می‌گیرد؛ تفاوت اصلی VPN و Proxy در پروتکل‌های اتصالی است و Proxy معمولاً برای دور زدن فیلتر استفاده می‌شود. <strong>SOCKS</strong> (نسخه‌های V4 و V5، که SOCKS5 توسط NEC ساخته شده) ترافیک را بررسی و IP را مخفی می‌کند و عملاً شبیه فایروال ساده است.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚙️ بررسی کامل پروتکل‌های VPN</h2>
+        <div class="grid-2">
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">WireGuard</span><span class="badge b-green">سریع و مدرن</span></div>
+            <div class="simple-note">پروتکل آزاد و متن‌باز برای ساخت تونل نقطه‌به‌نقطه و شبکه خصوصی روی اینترنت.</div>
+            <ul class="detail-list">
+              <li><strong>نحوه اجرا:</strong> به‌صورت ماژول در هسته لینوکس اجرا می‌شود.</li>
+              <li><strong>مزیت:</strong> عملکرد سریع‌تر و سبک‌تر از OpenVPN و IPsec در تانلینگ.</li>
+            </ul>
+          </div>
+
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">OpenVPN</span><span class="badge b-green">بسیار امن</span></div>
+            <div class="simple-note">محبوب‌ترین پروتکل متن‌باز مبتنی بر OpenSSL و SSLv3/TLSv1 با انعطاف بالا.</div>
+            <ul class="detail-list">
+              <li><strong>امنیت:</strong> کلید AES-256، احراز هویت RSA-2048 و هش SHA1.</li>
+              <li><strong>پورت‌ها و محدودیت:</strong> روی تقریباً همه پورت‌ها کار می‌کند (شنود و مسدودسازی سخت‌تر)، اما نیاز به کلاینت دارد و تنظیم سرور آن پیچیده‌تر است.</li>
+            </ul>
+          </div>
+
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">L2TP/IPsec</span><span class="badge b-cyan">محبوب در موبایل</span></div>
+            <div class="simple-note">جایگزین PPTP؛ خود L2TP رمزنگاری ندارد و با IPsec جفت می‌شود تا امنیت بدهد.</div>
+            <ul class="detail-list">
+              <li><strong>امنیت و سازگاری:</strong> رمزنگاری ۲۵۶ بیتی؛ محبوب در دستگاه‌های Apple (iOS/macOS) و نصب نسبتاً ساده.</li>
+              <li><strong>محدودیت:</strong> سرعت آن معمولاً از PPTP و OpenVPN کمتر است.</li>
+            </ul>
+          </div>
+
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">SSTP</span><span class="badge b-amber">پورت 443</span></div>
+            <div class="simple-note">پروتکل مایکروسافتی (از ویندوز ویستا SP1) با رمزنگاری SSL/TLS.</div>
+            <ul class="detail-list">
+              <li><strong>مزیت:</strong> از پورت 443 (هم‌مسیر HTTPS) استفاده می‌کند و به‌راحتی از فایروال و NAT رد می‌شود.</li>
+              <li><strong>محدودیت:</strong> انحصاری و غیرمتن‌باز است؛ کلاینت ساده ولی سرور پیچیده دارد.</li>
+            </ul>
+          </div>
+
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">IKEv2</span><span class="badge b-cyan">Reconnect عالی</span></div>
+            <div class="simple-note">مشتق‌شده از IPsec با طراحی مشترک سیسکو و مایکروسافت (VPN Connect).</div>
+            <ul class="detail-list">
+              <li><strong>مزیت:</strong> اتصال مجدد (Reconnect) سریع هنگام قطعی یا جابه‌جایی بین Wi-Fi و موبایل؛ پشتیبانی از AES-128/192/256.</li>
+              <li><strong>محدودیت:</strong> در ویندوز و Blackberry بومی است ولی همه‌جا یکسان پشتیبانی نمی‌شود.</li>
+            </ul>
+          </div>
+
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">PPTP</span><span class="badge b-red">ناامن / قدیمی</span></div>
+            <div class="simple-note">قدیمی‌ترین پروتکل VPN (دهه ۹۰ و ویندوز ۹۵) با راه‌اندازی بسیار ساده.</div>
+            <ul class="detail-list">
+              <li><strong>مزیت:</strong> سرعت بالا و تنظیم فوری (یوزرنیم، پسورد و IP).</li>
+              <li><strong>محدودیت:</strong> رمزنگاری ۱۲۸ بیتی ضعیف؛ مایکروسافت توصیه نمی‌کند و Apple آن را حذف کرده است.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GLOSSARY -->
+    <section id="glossary" class="section">
+      <div class="card">
+        <h2>📖 فرهنگ اصطلاحات</h2>
+        <input type="text" class="search-input" id="glossarySearch" placeholder="جستجوی اصطلاح..." onkeyup="filterGlossary()" />
+        <div class="grid-3" id="glossaryList">
+          <div class="detail-card"><div class="card-title">Bandwidth</div><p>حداکثر حجم داده‌ای که در یک ثانیه از خط عبور می‌کند (مثل بزرگراه چندبانده).</p></div>
+          <div class="detail-card"><div class="card-title">Latency / Ping</div><p>مدت رفت‌وبرگشت بسته داده به میلی‌ثانیه؛ در بازی و تماس زنده هرچه کمتر، بهتر.</p></div>
+          <div class="detail-card"><div class="card-title">Jitter</div><p>نوسان پینگ بین بسته‌ها که باعث بریدگی صدا یا پرش تصویر می‌شود.</p></div>
+          <div class="detail-card"><div class="card-title">Packet Loss</div><p>درصد بسته‌هایی که در مسیر گم می‌شوند و به مقصد نمی‌رسند.</p></div>
+          <div class="detail-card"><div class="card-title">BGP</div><p>پروتکل تصمیم‌گیری روترهای بزرگ برای انتخاب مسیر بین شبکه‌ها.</p></div>
+          <div class="detail-card"><div class="card-title">NAT</div><p>ترجمه آدرس‌های داخلی خانه به IP عمومی برای اشتراک اینترنت.</p></div>
+          <div class="detail-card"><div class="card-title">CDN</div><p>سرورهای نزدیک به کاربر که نسخه کش‌شده سایت را سریع‌تر تحویل می‌دهند.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SIMULATOR -->
+    <section id="simulator" class="section">
+      <div class="card">
+        <h2>🧪 شبیه‌ساز تعاملی DNS، IP و تونل VPN</h2>
+        <div class="sim-controls">
+          <input type="text" id="domainInput" value="example.com" placeholder="نام دامنه" />
+          <select id="modeSelect">
+            <option value="direct">اتصال مستقیم</option>
+            <option value="proxy">Proxy (SOCKS5 / HTTPS)</option>
+            <option value="vpn">VPN (تونل AES-256)</option>
+          </select>
+          <button class="btn-sim" onclick="runSim()">شروع شبیه‌سازی</button>
+        </div>
+        <div class="flow">
+          <div class="node" id="n-user"><strong>دستگاه شما</strong><br><small class="ltr">192.168.1.24</small></div>
+          <div class="arrow">⬇</div>
+          <div class="node" id="n-dns"><strong>DNS</strong><br><small>پورت 53</small></div>
+          <div class="arrow">⬇</div>
+          <div class="node" id="n-mid"><strong id="mid-title">ISP</strong><br><small id="mid-sub">مستقیم</small></div>
+          <div class="arrow">⬇</div>
+          <div class="node" id="n-srv"><strong>سرور مقصد</strong><br><small id="srv-sub">پورت 443</small></div>
+        </div>
+        <div class="log-box" id="simLog">منتظر دستور شما برای شروع شبیه‌سازی...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>دایره‌المعارف تعاملی اینترنت، شبکه و امنیت</footer>
+
+  <script>
+    const sectionTitles = {
+      history: 'تاریخچه و معنی',
+      journey: 'مسیر اینترنت تا ایران',
+      'access-models': 'مدل‌های دریافت و موبایل',
+      crypto: 'بسته‌ها و رمزنگاری',
+      'ip-dns': 'IP، DNS و پورت‌ها',
+      'vpn-proxy': 'VPN، Proxy و پروتکل‌ها',
+      glossary: 'فرهنگ اصطلاحات',
+      simulator: 'شبیه‌ساز تعاملی'
+    };
+
+    function toggleDropdown(event) {
+      event.stopPropagation();
+      const wrap = document.getElementById('sectionDropdown');
+      const isOpen = wrap.classList.toggle('open');
+      wrap.querySelector('.dropdown-btn').setAttribute('aria-expanded', isOpen);
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('sectionDropdown');
+      if (wrap && !wrap.contains(e.target)) {
+        wrap.classList.remove('open');
+        wrap.querySelector('.dropdown-btn').setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function selectTab(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.dropdown-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.tab === id);
+      });
+      document.getElementById('currentSectionLabel').textContent = sectionTitles[id] || id;
+      const wrap = document.getElementById('sectionDropdown');
+      wrap.classList.remove('open');
+      wrap.querySelector('.dropdown-btn').setAttribute('aria-expanded', 'false');
+      window.scrollTo({ top: document.querySelector('nav').offsetTop, behavior: 'smooth' });
+    }
+
+    function filterGlossary() {
+      const q = document.getElementById('glossarySearch').value.trim().toLowerCase();
+      document.querySelectorAll('#glossaryList .detail-card').forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    const dnsMap = {
+      'example.com': '93.184.216.34',
+      'google.com': '142.250.185.78',
+      'github.com': '140.82.121.3',
+      'wikipedia.org': '185.15.59.224'
+    };
+
+    function runSim() {
+      const domain = (document.getElementById('domainInput').value || 'example.com').trim().toLowerCase();
+      const mode = document.getElementById('modeSelect').value;
+      const ip = dnsMap[domain] || `104.${Math.floor(Math.random()*180)+20}.${Math.floor(Math.random()*220)}.${Math.floor(Math.random()*240)+1}`;
+
+      const nodes = ['n-user', 'n-dns', 'n-mid', 'n-srv'].map(id => document.getElementById(id));
+      nodes.forEach(n => n.classList.remove('active-step', 'vpn-step'));
+
+      const midTitle = document.getElementById('mid-title');
+      const midSub = document.getElementById('mid-sub');
+      const srvSub = document.getElementById('srv-sub');
+      const log = document.getElementById('simLog');
+
+      if (mode === 'direct') {
+        midTitle.textContent = 'ISP';
+        midSub.textContent = 'مستقیم';
+      } else if (mode === 'proxy') {
+        midTitle.textContent = 'Proxy';
+        midSub.textContent = 'SOCKS5 / 1080';
+      } else {
+        midTitle.textContent = 'VPN Tunnel';
+        midSub.textContent = 'AES-256';
+      }
+
+      srvSub.innerHTML = `<span class="ltr">${ip}:443</span>`;
+      log.innerHTML = `[1] درخواست برای <b>${domain}</b> ارسال شد.`;
+
+      setTimeout(() => {
+        nodes[0].classList.add('active-step');
+        nodes[1].classList.add('active-step');
+        log.innerHTML += `<br>[2] DNS دامنه را به <b>${ip}</b> ترجمه کرد.`;
+      }, 500);
+
+      setTimeout(() => {
+        nodes[2].classList.add(mode === 'vpn' ? 'vpn-step' : 'active-step');
+        log.innerHTML += `<br>[3] عبور از مسیر ${mode === 'vpn' ? 'تونل رمزنگاری‌شده VPN' : mode === 'proxy' ? 'پروکسی' : 'مستقیم'}.`;
+      }, 1150);
+
+      setTimeout(() => {
+        nodes[3].classList.add('active-step');
+        log.innerHTML += `<br>[4] اتصال به ${ip}:443 برقرار شد. ✔`;
+      }, 1800);
+    }
+  </script>
+</body>
+</html>
+
