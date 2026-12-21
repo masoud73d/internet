@@ -563,6 +563,19 @@
           <span>VPN، Proxy و پروتکل‌ها</span><span class="dropdown-tag">تونل</span>
         </button>
 
+
+        <div class="dropdown-group-label">آموزش عمیق شبکه</div>
+        <button type="button" class="dropdown-item" data-tab="osi" onclick="selectTab('osi')"><span>مدل OSI و TCP/IP</span><span class="dropdown-tag">۷ لایه</span></button>
+        <button type="button" class="dropdown-item" data-tab="hardware" onclick="selectTab('hardware')"><span>تجهیزات و توپولوژی شبکه</span><span class="dropdown-tag">سخت‌افزار</span></button>
+        <button type="button" class="dropdown-item" data-tab="cabling" onclick="selectTab('cabling')"><span>کابل‌ها و فیبر نوری</span><span class="dropdown-tag">رسانه</span></button>
+        <button type="button" class="dropdown-item" data-tab="wifi" onclick="selectTab('wifi')"><span>Wi‑Fi و شبکه بی‌سیم</span><span class="dropdown-tag">802.11</span></button>
+        <button type="button" class="dropdown-item" data-tab="web" onclick="selectTab('web')"><span>وب، مرورگر و سرورها</span><span class="dropdown-tag">HTTP</span></button>
+        <button type="button" class="dropdown-item" data-tab="addressing" onclick="selectTab('addressing')"><span>Subnet و مسیریابی</span><span class="dropdown-tag">IP</span></button>
+        <button type="button" class="dropdown-item" data-tab="services" onclick="selectTab('services')"><span>سرویس‌های اینترنتی</span><span class="dropdown-tag">Cloud</span></button>
+        <button type="button" class="dropdown-item" data-tab="troubleshooting" onclick="selectTab('troubleshooting')"><span>عیب‌یابی و کیفیت شبکه</span><span class="dropdown-tag">آزمایشگاه</span></button>
+        <button type="button" class="dropdown-item" data-tab="safety" onclick="selectTab('safety')"><span>امنیت و حریم خصوصی</span><span class="dropdown-tag">ایمنی</span></button>
+        <button type="button" class="dropdown-item" data-tab="learning" onclick="selectTab('learning')"><span>مسیر یادگیری و منابع</span><span class="dropdown-tag">راهنما</span></button>
+
         <div class="dropdown-group-label">مرجع و آزمایشگاه</div>
         <button type="button" class="dropdown-item" data-tab="glossary" onclick="selectTab('glossary')">
           <span>فرهنگ اصطلاحات</span><span class="dropdown-tag">واژه‌نامه</span>
@@ -607,7 +620,7 @@
         </div>
         <div class="step-card">
           <span class="step-num">۲. نقاط تبادل (IXP) و BGP</span>
-          <p>مراکز تبادل ترافیک مثل پل ارتباطی بین شبکه‌ها عمل می‌کنند و پروتکل BGP کوتاه‌ترین مسیر را برای بسته‌ها انتخاب می‌کند.</p>
+          <p>مراکز تبادل ترافیک مثل پل ارتباطی بین شبکه‌ها عمل می‌کنند و پروتکل BGP مسیرهای قابل‌دسترسی میان سامانه‌های خودمختار را بر اساس سیاست‌ها و ویژگی‌های مسیر مبادله می‌کند؛ انتخاب مسیر صرفاً بر پایه کوتاه‌ترین فاصله نیست.</p>
         </div>
         <div class="step-card">
           <span class="step-num">۳. دروازه ورودی ایران (TIC)</span>
@@ -715,7 +728,7 @@
             </thead>
             <tbody>
               <tr><td><strong>IPv4</strong></td><td>آدرس ۳۲ بیتی؛ به دلیل کمبود آدرس از NAT استفاده می‌کند.</td><td><code>192.168.1.1</code></td></tr>
-              <tr><td><strong>IPv6</strong></td><td>آدرس ۱۲۸ بیتی با فضای تقریباً نامحدود و پشتیبانی داخلی از IPsec.</td><td><code>2001:0db8::8a2e:0370</code></td></tr>
+              <tr><td><strong>IPv6</strong></td><td>آدرس ۱۲۸ بیتی با فضای بسیار بزرگ؛ IPsec می‌تواند در شبکه‌های IPv6 به کار رود، اما استفاده از آن الزاماً در همه ارتباط‌ها فعال نیست.</td><td><code>2001:0db8::8a2e:0370</code></td></tr>
               <tr><td><strong>DNS</strong></td><td>ترجمه زیردامنه + نام اصلی + TLD به IP عددی.</td><td>پورت <code>53</code></td></tr>
               <tr><td><strong>HTTP / HTTPS</strong></td><td>وب عادی و وب امن رمزنگاری‌شده (پورت 443 برای SSTP هم هست).</td><td><code>80</code> و <code>443</code></td></tr>
               <tr><td><strong>SOCKS / OpenVPN</strong></td><td>پروکسی ساکس و تونل پیش‌فرض OpenVPN (قابل تغییر به سایر پورت‌ها).</td><td><code>1080</code> و <code>1194</code></td></tr>
@@ -734,7 +747,7 @@
         </div>
         <div class="card">
           <h2>🔀 Proxy و SOCKS چیست؟</h2>
-          <p>Proxy با <strong>HTTPS</strong> و <strong>SOCKS</strong> ارتباط می‌گیرد؛ تفاوت اصلی VPN و Proxy در پروتکل‌های اتصالی است و Proxy معمولاً برای دور زدن فیلتر استفاده می‌شود. <strong>SOCKS</strong> (نسخه‌های V4 و V5، که SOCKS5 توسط NEC ساخته شده) ترافیک را بررسی و IP را مخفی می‌کند و عملاً شبیه فایروال ساده است.</p>
+          <p>پروکسی واسطه‌ای میان برنامه و مقصد است. بعضی پروکسی‌ها فقط درخواست‌های یک برنامه را عبور می‌دهند و برخی برای وب یا انواع دیگر ترافیک طراحی شده‌اند. SOCKS5 یک پروتکل واسطه‌گری است و به‌خودی‌خود محتوای ارتباط را رمزنگاری نمی‌کند یا جایگزین فایروال نیست. رمزنگاری باید جداگانه و با پروتکل مناسب انجام شود.</p>
         </div>
       </div>
 
@@ -746,15 +759,15 @@
             <div class="simple-note">پروتکل آزاد و متن‌باز برای ساخت تونل نقطه‌به‌نقطه و شبکه خصوصی روی اینترنت.</div>
             <ul class="detail-list">
               <li><strong>نحوه اجرا:</strong> به‌صورت ماژول در هسته لینوکس اجرا می‌شود.</li>
-              <li><strong>مزیت:</strong> عملکرد سریع‌تر و سبک‌تر از OpenVPN و IPsec در تانلینگ.</li>
+              <li><strong>رمزنگاری:</strong> از مجموعه‌ای مدرن شامل Curve25519، ChaCha20-Poly1305 و BLAKE2s استفاده می‌کند؛ سرعت نهایی به دستگاه و شبکه وابسته است.</li>
             </ul>
           </div>
 
           <div class="detail-card">
             <div class="card-head"><span class="card-title">OpenVPN</span><span class="badge b-green">بسیار امن</span></div>
-            <div class="simple-note">محبوب‌ترین پروتکل متن‌باز مبتنی بر OpenSSL و SSLv3/TLSv1 با انعطاف بالا.</div>
+            <div class="simple-note">پروتکل متن‌باز VPN که از کتابخانه‌های رمزنگاری مانند OpenSSL پشتیبانی می‌کند و با نسخه‌های امن TLS پیکربندی می‌شود؛ SSLv3 منسوخ و ناامن است.</div>
             <ul class="detail-list">
-              <li><strong>امنیت:</strong> کلید AES-256، احراز هویت RSA-2048 و هش SHA1.</li>
+              <li><strong>امنیت:</strong> الگوریتم‌ها به پیکربندی وابسته‌اند؛ باید از مجموعه‌های رمزنگاری و امضاهای امن و به‌روز استفاده شود و الگوریتم‌های منسوخ کنار گذاشته شوند.</li>
               <li><strong>پورت‌ها و محدودیت:</strong> روی تقریباً همه پورت‌ها کار می‌کند (شنود و مسدودسازی سخت‌تر)، اما نیاز به کلاینت دارد و تنظیم سرور آن پیچیده‌تر است.</li>
             </ul>
           </div>
@@ -798,6 +811,272 @@
       </div>
     </section>
 
+
+    <!-- EXPANDED NETWORK KNOWLEDGE -->
+    <section id="osi" class="section">
+      <div class="card">
+        <h2>🧱 مدل OSI؛ نقشه هفت‌لایه ارتباط شبکه</h2>
+        <p>مدل OSI یک چارچوب آموزشی است که ارتباط شبکه را به هفت لایه تقسیم می‌کند. در عمل، فناوری‌ها همیشه دقیقاً در یک لایه جا نمی‌گیرند؛ اما این مدل کمک می‌کند بفهمیم هر مشکل معمولاً به کدام بخش مربوط است.</p>
+        <div class="timeline">
+          <div class="tl-item"><span class="tl-year">۷ ـ کاربرد (Application)</span><b>نزدیک به کاربر:</b> سرویس‌هایی مثل HTTP، DNS، SMTP و برنامه‌ای که درخواست را ایجاد می‌کند. مثال: مرورگر درخواست بازکردن یک صفحه را می‌فرستد.</div>
+          <div class="tl-item"><span class="tl-year">۶ ـ نمایش (Presentation)</span><b>قالب و نمایش داده:</b> تبدیل قالب‌ها، فشرده‌سازی و رمزگذاری داده در مفهوم آموزشی مدل. مثال: نمایش متن UTF‑8 یا رمزگذاری محتوای ارتباط امن.</div>
+          <div class="tl-item"><span class="tl-year">۵ ـ نشست (Session)</span><b>مدیریت گفتگو:</b> ایجاد، نگهداری و پایان‌دادن به نشست‌های ارتباطی. در پشته‌های امروزی این وظایف اغلب میان لایه‌ها و کتابخانه‌ها پخش شده‌اند.</div>
+          <div class="tl-item"><span class="tl-year">۴ ـ انتقال (Transport)</span><b>ارتباط میان برنامه‌ها:</b> TCP یا UDP، شماره پورت، کنترل جریان و در TCP بازفرستادن داده گم‌شده.</div>
+          <div class="tl-item"><span class="tl-year">۳ ـ شبکه (Network)</span><b>آدرس‌دهی و مسیر:</b> IP و انتخاب مسیر میان شبکه‌ها. روترها عمدتاً در این لایه کار می‌کنند.</div>
+          <div class="tl-item"><span class="tl-year">۲ ـ پیوند داده (Data Link)</span><b>ارتباط در شبکه محلی:</b> فریم، آدرس MAC و تشخیص خطا در پیوند. Ethernet و Wi‑Fi بخش‌هایی از این لایه‌اند.</div>
+          <div class="tl-item"><span class="tl-year">۱ ـ فیزیکی (Physical)</span><b>انتقال بیت:</b> سیگنال الکتریکی، نوری یا رادیویی، کابل، کانکتور و ویژگی‌های فیزیکی رسانه.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>مدل TCP/IP در دنیای واقعی</h2>
+        <p>مدل TCP/IP معمولاً با چهار یا پنج لایه نمایش داده می‌شود: کاربرد، انتقال، اینترنت و دسترسی به شبکه. این مدل به معماری واقعی اینترنت نزدیک‌تر است.</p>
+        <div class="table-wrap"><table><thead><tr><th>مدل TCP/IP</th><th>نمونه فناوری</th><th>نقش</th></tr></thead><tbody>
+          <tr><td>کاربرد</td><td>HTTP، DNS، SMTP، SSH</td><td>خدمات مورد استفاده برنامه‌ها</td></tr>
+          <tr><td>انتقال</td><td>TCP، UDP، QUIC</td><td>ارتباط انتها به انتها میان برنامه‌ها</td></tr>
+          <tr><td>اینترنت</td><td>IPv4، IPv6، ICMP</td><td>آدرس‌دهی و عبور میان شبکه‌ها</td></tr>
+          <tr><td>دسترسی شبکه</td><td>Ethernet، Wi‑Fi، فیبر</td><td>انتقال داده روی پیوند محلی</td></tr>
+        </tbody></table></div>
+        <div class="simple-note">ترفند یادگیری: وقتی یک صفحه باز نمی‌شود، از لایه فیزیکی شروع کن: اتصال برقرار است؟ سپس شبکه محلی، IP، DNS، انتقال و در نهایت خود سرویس را بررسی کن.</div>
+      </div>
+    </section>
+
+    <section id="hardware" class="section">
+      <div class="card">
+        <h2>🖧 تجهیزات اصلی شبکه</h2>
+        <div class="grid-2">
+          <div class="detail-card"><div class="card-title">مودم (Modem)</div><p>سیگنال یا فناوری دسترسی ارائه‌دهنده را به اتصالی قابل استفاده برای شبکه محلی تبدیل می‌کند. نوع مودم به فناوری اینترنت بستگی دارد؛ DSL، کابلی، فیبر یا شبکه همراه.</p><p><b>نکته:</b> مودم و روتر یک مفهوم نیستند؛ بعضی دستگاه‌های خانگی هر دو قابلیت را در یک بدنه دارند.</p></div>
+          <div class="detail-card"><div class="card-title">روتر (Router)</div><p>بسته‌های IP را میان شبکه‌های متفاوت هدایت می‌کند و با استفاده از جدول مسیریابی تصمیم می‌گیرد بسته به کدام مسیر برود.</p><p><b>مثال:</b> روتر خانه شبکه داخلی را به شبکه ارائه‌دهنده اینترنت وصل می‌کند.</p></div>
+          <div class="detail-card"><div class="card-title">سوئیچ (Switch)</div><p>دستگاه‌های یک شبکه محلی سیمی را به هم وصل می‌کند. سوئیچ لایه ۲ معمولاً فریم را بر اساس جدول MAC به درگاه مناسب می‌فرستد.</p></div>
+          <div class="detail-card"><div class="card-title">نقطه دسترسی (Access Point)</div><p>دستگاه‌های بی‌سیم را به شبکه محلی متصل می‌کند. در شبکه‌های بزرگ چند نقطه دسترسی برای پوشش بهتر استفاده می‌شود.</p></div>
+          <div class="detail-card"><div class="card-title">فایروال (Firewall)</div><p>بر اساس سیاست‌های تعریف‌شده، ترافیک ورودی و خروجی را اجازه می‌دهد یا مسدود می‌کند. فایروال می‌تواند نرم‌افزاری یا سخت‌افزاری باشد.</p></div>
+          <div class="detail-card"><div class="card-title">سرور (Server)</div><p>رایانه یا نرم‌افزاری که به درخواست کلاینت‌ها سرویس می‌دهد؛ مانند وب‌سرور، فایل‌سرور، DNS یا پایگاه داده.</p></div>
+          <div class="detail-card"><div class="card-title">کارت شبکه (NIC)</div><p>رابط سخت‌افزاری دستگاه برای اتصال به شبکه سیمی یا بی‌سیم است. هر رابط شبکه معمولاً شناسه MAC مخصوص خود را دارد.</p></div>
+          <div class="detail-card"><div class="card-title">تکرارکننده و مش (Repeater / Mesh)</div><p>برای گسترش پوشش استفاده می‌شوند. در سامانه Mesh چند گره با همکاری یکدیگر پوشش یکپارچه‌تری فراهم می‌کنند؛ کیفیت مسیر ارتباطی میان گره‌ها مهم است.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>توپولوژی شبکه؛ دستگاه‌ها چگونه به هم وصل می‌شوند؟</h2>
+        <div class="table-wrap"><table><thead><tr><th>ساختار</th><th>توضیح</th><th>مزیت</th><th>محدودیت</th></tr></thead><tbody>
+          <tr><td>ستاره‌ای</td><td>همه دستگاه‌ها به یک سوئیچ مرکزی وصل‌اند.</td><td>مدیریت و عیب‌یابی ساده</td><td>خرابی نقطه مرکزی اثر گسترده دارد.</td></tr>
+          <tr><td>باس</td><td>چند دستگاه از یک مسیر مشترک استفاده می‌کنند.</td><td>ساختار ساده تاریخی</td><td>برخورد داده و توسعه دشوارتر</td></tr>
+          <tr><td>حلقوی</td><td>هر گره به گره بعدی متصل است.</td><td>قابل پیش‌بینی در برخی فناوری‌ها</td><td>قطع یک پیوند ممکن است مشکل‌ساز شود.</td></tr>
+          <tr><td>مش</td><td>گره‌ها چند مسیر ارتباطی دارند.</td><td>افزونگی و مسیر جایگزین</td><td>هزینه و پیچیدگی بیشتر</td></tr>
+          <tr><td>ترکیبی</td><td>ترکیبی از چند توپولوژی.</td><td>انعطاف‌پذیری</td><td>طراحی و نگهداری پیچیده‌تر</td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+
+    <section id="cabling" class="section">
+      <div class="card">
+        <h2>🔌 رسانه‌های انتقال داده</h2>
+        <p>داده در شبکه از طریق سیگنال الکتریکی، نور یا امواج رادیویی منتقل می‌شود. انتخاب رسانه به فاصله، سرعت موردنیاز، محیط نصب، هزینه و میزان نویز بستگی دارد.</p>
+        <div class="grid-2">
+          <div class="detail-card"><div class="card-title">زوج‌تابیده (Twisted Pair)</div><p>رشته‌های مسی به‌صورت جفت تابیده می‌شوند تا اثر نویز و تداخل کاهش یابد. کابل‌های شبکه رایج مانند Cat5e، Cat6، Cat6A و Cat8 در این خانواده‌اند.</p><ul class="detail-list"><li><b>UTP:</b> بدون شیلد کلی</li><li><b>FTP / STP:</b> دارای لایه‌های محافظ در انواع مختلف</li><li><b>کاربرد:</b> شبکه اترنت ساختمان و اتصال رایانه به سوئیچ</li></ul></div>
+          <div class="detail-card"><div class="card-title">کابل کواکسیال (Coaxial)</div><p>دارای هادی مرکزی، عایق و لایه محافظ است. در تلویزیون کابلی، برخی سامانه‌های مخابراتی و کاربردهای رادیویی دیده می‌شود.</p></div>
+          <div class="detail-card"><div class="card-title">فیبر نوری تک‌حالته (Single-mode)</div><p>نور را در هسته باریک هدایت می‌کند و برای فاصله‌های طولانی و ظرفیت بالا مناسب است. در شبکه‌های بین‌شهری، مخابرات و ارتباط دیتاسنترها کاربرد دارد.</p></div>
+          <div class="detail-card"><div class="card-title">فیبر نوری چندحالته (Multi-mode)</div><p>هسته بزرگ‌تری دارد و برای پیوندهای کوتاه‌تر، مانند ارتباطات داخل ساختمان یا دیتاسنتر، استفاده می‌شود.</p></div>
+          <div class="detail-card"><div class="card-title">ارتباط بی‌سیم</div><p>داده با امواج رادیویی منتقل می‌شود؛ Wi‑Fi، شبکه موبایل، بلوتوث و لینک‌های رادیویی نمونه‌هایی از آن هستند.</p></div>
+          <div class="detail-card"><div class="card-title">کانکتورها</div><p>RJ45 برای بسیاری از کابل‌های اترنت مسی، LC و SC برای فیبر نوری و کانکتورهای کواکسیال در کاربردهای مربوط استفاده می‌شوند. نوع کانکتور باید با تجهیزات و رسانه سازگار باشد.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>رده‌های کابل شبکه را چطور بخوانیم؟</h2>
+        <div class="table-wrap"><table><thead><tr><th>رده</th><th>کاربرد رایج</th><th>نکته</th></tr></thead><tbody>
+          <tr><td>Cat5e</td><td>اترنت گیگابیتی در طول استاندارد کانال</td><td>برای بسیاری از شبکه‌های خانگی هنوز کافی است.</td></tr>
+          <tr><td>Cat6</td><td>گیگابیت و در شرایط مشخص 10GbE در فاصله کوتاه‌تر</td><td>کیفیت نصب و تداخل اهمیت دارد.</td></tr>
+          <tr><td>Cat6A</td><td>10GbE تا طول کانال استاندارد</td><td>قطر و هزینه معمولاً بیشتر است.</td></tr>
+          <tr><td>Cat8</td><td>پیوندهای کوتاه پرسرعت در محیط‌های تخصصی</td><td>برای کابل‌کشی معمول خانه معمولاً ضرورتی ندارد.</td></tr>
+        </tbody></table></div>
+        <div class="simple-note">سرعت واقعی فقط به نوشته روی کابل وابسته نیست؛ کارت شبکه، سوئیچ، طول و کیفیت کابل، نصب و استاندارد دو سر اتصال نیز تعیین‌کننده‌اند.</div>
+      </div>
+    </section>
+
+    <section id="wifi" class="section">
+      <div class="card">
+        <h2>📶 Wi‑Fi چگونه کار می‌کند؟</h2>
+        <p>Wi‑Fi خانواده‌ای از استانداردهای شبکه محلی بی‌سیم بر پایه IEEE 802.11 است. روتر یا نقطه دسترسی یک شبکه بی‌سیم ایجاد می‌کند و دستگاه‌ها با احراز هویت و تبادل فریم به آن متصل می‌شوند.</p>
+        <div class="table-wrap"><table><thead><tr><th>نسل رایج</th><th>نام فنی</th><th>باندهای متداول</th><th>نکته</th></tr></thead><tbody>
+          <tr><td>Wi‑Fi 4</td><td>802.11n</td><td>2.4 و 5 گیگاهرتز</td><td>ورود گسترده MIMO به شبکه خانگی</td></tr>
+          <tr><td>Wi‑Fi 5</td><td>802.11ac</td><td>5 گیگاهرتز</td><td>ظرفیت بالاتر در باند 5 گیگاهرتز</td></tr>
+          <tr><td>Wi‑Fi 6</td><td>802.11ax</td><td>2.4 و 5 گیگاهرتز</td><td>مدیریت بهتر محیط‌های شلوغ و OFDMA</td></tr>
+          <tr><td>Wi‑Fi 6E</td><td>802.11ax</td><td>افزون بر باند 6 گیگاهرتز در کشورهای مجاز</td><td>طیف بیشتر؛ برد و مقررات وابسته به محیط</td></tr>
+          <tr><td>Wi‑Fi 7</td><td>802.11be</td><td>2.4، 5 و 6 گیگاهرتز</td><td>قابلیت‌های پیشرفته‌تر مانند Multi‑Link Operation</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h2>باند 2.4 گیگاهرتز</h2><p>معمولاً پوشش بهتری از 5 و 6 گیگاهرتز دارد و از موانع بهتر عبور می‌کند، اما کانال‌های کمتری دارد و ممکن است با دستگاه‌های دیگر تداخل بیشتری داشته باشد.</p></div>
+        <div class="card"><h2>باند 5 گیگاهرتز</h2><p>معمولاً کانال‌های بیشتری و ظرفیت بالاتری ارائه می‌دهد، ولی در فاصله و عبور از دیوارها ممکن است ضعیف‌تر از 2.4 گیگاهرتز باشد.</p></div>
+        <div class="card"><h2>باند 6 گیگاهرتز</h2><p>در کشورها و دستگاه‌های پشتیبانی‌شده طیف تازه‌ای برای Wi‑Fi فراهم می‌کند. دسترسی به آن تابع مقررات محلی است و برد آن معمولاً محدودتر است.</p></div>
+        <div class="card"><h2>عوامل افت Wi‑Fi</h2><p>فاصله، دیوار، تداخل همسایه‌ها، محل قرارگیری روتر، شلوغی کانال، توان دستگاه و محدودیت اینترنت ورودی همگی اثر دارند.</p></div>
+      </div>
+      <div class="card"><h2>اصطلاحات مهم Wi‑Fi</h2><ul class="detail-list">
+        <li><b>SSID:</b> نامی که برای شناسایی شبکه بی‌سیم می‌بینی.</li>
+        <li><b>کانال:</b> بخشی از طیف فرکانسی که شبکه از آن استفاده می‌کند.</li>
+        <li><b>MIMO:</b> استفاده از چند آنتن برای بهبود ظرفیت یا پایداری ارتباط.</li>
+        <li><b>OFDMA:</b> تقسیم منابع رادیویی برای سرویس‌دهی کارآمدتر به چند دستگاه.</li>
+        <li><b>Roaming:</b> جابه‌جایی دستگاه میان نقاط دسترسی با حفظ ارتباط تا حد امکان.</li>
+        <li><b>WPA2 / WPA3:</b> خانواده‌های امنیتی برای محافظت از شبکه بی‌سیم؛ استفاده از تنظیمات امنیتی جدید و رمز عبور قوی توصیه می‌شود.</li>
+      </ul></div>
+    </section>
+
+    <section id="web" class="section">
+      <div class="card">
+        <h2>🌍 وقتی یک سایت را باز می‌کنی چه اتفاقی می‌افتد؟</h2>
+        <div class="step-card"><span class="step-num">۱. واردکردن نشانی</span><p>مرورگر نشانی را تجزیه می‌کند: طرح ارتباطی مانند HTTPS، نام میزبان، مسیر و پارامترها.</p></div>
+        <div class="step-card"><span class="step-num">۲. پیدا کردن نشانی سرور</span><p>مرورگر یا سیستم از DNS برای یافتن رکوردهای مرتبط با نام میزبان استفاده می‌کند. پاسخ ممکن است از حافظه موقت بیاید.</p></div>
+        <div class="step-card"><span class="step-num">۳. برقراری ارتباط</span><p>بسته به پروتکل، ارتباط انتقالی برقرار می‌شود؛ برای HTTPS معمولاً TLS نیز مذاکره می‌شود تا هویت سرور بررسی و کانال رمزنگاری شود.</p></div>
+        <div class="step-card"><span class="step-num">۴. درخواست HTTP</span><p>مرورگر درخواست شامل روش، مسیر، سرآیندها و در صورت نیاز بدنه را می‌فرستد. سرور پاسخ با کد وضعیت، سرآیندها و محتوا برمی‌گرداند.</p></div>
+        <div class="step-card"><span class="step-num">۵. ساخت صفحه</span><p>مرورگر HTML را تجزیه می‌کند، CSS را اعمال می‌کند، JavaScript را اجرا می‌کند و تصاویر و منابع دیگر را دریافت می‌کند.</p></div>
+        <div class="step-card"><span class="step-num">۶. نمایش و تعامل</span><p>صفحه رندر می‌شود و رویدادهای کاربر مانند کلیک و تایپ را دریافت می‌کند. ممکن است درخواست‌های تازه‌ای در پس‌زمینه انجام شود.</p></div>
+      </div>
+      <div class="card">
+        <h2>HTTP و کدهای وضعیت</h2>
+        <div class="table-wrap"><table><thead><tr><th>گروه</th><th>معنی</th><th>نمونه‌ها</th></tr></thead><tbody>
+          <tr><td>1xx</td><td>اطلاع‌رسانی و ادامه فرایند</td><td>100 Continue</td></tr>
+          <tr><td>2xx</td><td>درخواست موفق</td><td>200 OK، 201 Created، 204 No Content</td></tr>
+          <tr><td>3xx</td><td>تغییر مسیر یا استفاده از حافظه موقت</td><td>301، 302، 304</td></tr>
+          <tr><td>4xx</td><td>مشکل در درخواست یا دسترسی کاربر</td><td>400، 401، 403، 404، 429</td></tr>
+          <tr><td>5xx</td><td>مشکل سمت سرور یا دروازه</td><td>500، 502، 503، 504</td></tr>
+        </tbody></table></div>
+        <p><b>HTTP/1.1:</b> نسخه پرکاربرد قدیمی‌تر با ارتباط متنی و امکان استفاده مجدد از اتصال.</p>
+        <p><b>HTTP/2:</b> انتقال فشرده‌تر سرآیندها و چندجریانی روی یک اتصال.</p>
+        <p><b>HTTP/3:</b> مبتنی بر QUIC روی UDP و طراحی‌شده برای بهبود رفتار ارتباط در شرایط شبکه متغیر.</p>
+      </div>
+      <div class="card">
+        <h2>مرورگر، وب‌سرور و پایگاه داده</h2>
+        <p>مرورگر نقش کلاینت را دارد. وب‌سرور درخواست را دریافت می‌کند و ممکن است پاسخ ثابت بدهد یا درخواست را به برنامه سمت سرور بسپارد. برنامه می‌تواند برای خواندن یا ذخیره اطلاعات به پایگاه داده متصل شود.</p>
+        <div class="simple-note">مثال فروشگاه اینترنتی: مرورگر صفحه محصول را می‌خواهد؛ سرور اطلاعات محصول را از پایگاه داده می‌خواند؛ پاسخ HTML یا داده JSON به مرورگر برمی‌گردد.</div>
+      </div>
+    </section>
+
+    <section id="addressing" class="section">
+      <div class="card">
+        <h2>🧮 آدرس IP، ماسک شبکه و Subnet</h2>
+        <p>آدرس IP برای شناسایی رابط شبکه در یک شبکه IP به کار می‌رود. در IPv4 آدرس ۳۲ بیت و در IPv6 آدرس ۱۲۸ بیت است. آدرس IP با آدرس MAC تفاوت دارد: IP برای آدرس‌دهی منطقی و مسیریابی است؛ MAC در شبکه محلی برای تحویل فریم استفاده می‌شود.</p>
+        <div class="detail-card"><div class="card-title">نمونه مفهومی IPv4</div><p><code>192.168.10.25/24</code></p><p>عدد /24 یعنی ۲۴ بیت ابتدایی پیشوند شبکه است. در این مثال، آدرس شبکه <code>192.168.10.0/24</code> خواهد بود. این نمونه برای آموزش است و به معنی تنظیم پیشنهادی برای همه شبکه‌ها نیست.</p></div>
+        <div class="table-wrap"><table><thead><tr><th>مفهوم</th><th>توضیح</th></tr></thead><tbody>
+          <tr><td>Network prefix</td><td>بخشی از آدرس که شبکه را مشخص می‌کند.</td></tr>
+          <tr><td>Subnet mask</td><td>در IPv4 مرز بخش شبکه و میزبان را مشخص می‌کند.</td></tr>
+          <tr><td>Default gateway</td><td>مسیر خروج دستگاه برای مقصدهایی خارج از شبکه محلی.</td></tr>
+          <tr><td>Private IPv4</td><td>محدوده‌های خصوصی برای شبکه‌های داخلی؛ مستقیماً در اینترنت عمومی مسیریابی نمی‌شوند.</td></tr>
+          <tr><td>Loopback</td><td>آدرس‌های بازگشتی برای ارتباط دستگاه با خودش؛ نمونه IPv4 برابر 127.0.0.1 است.</td></tr>
+          <tr><td>Link-local</td><td>آدرس خودکار برای ارتباط در پیوند محلی؛ در IPv4 محدوده 169.254.0.0/16 نمونه شناخته‌شده است.</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="card">
+        <h2>مسیریابی چگونه تصمیم می‌گیرد؟</h2>
+        <p>روتر مقصد IP را با جدول مسیریابی مقایسه می‌کند و معمولاً از قاعده «طولانی‌ترین پیشوند منطبق» استفاده می‌کند؛ یعنی دقیق‌ترین مسیر موجود انتخاب می‌شود. اگر مسیر مشخصی وجود نداشته باشد، ممکن است مسیر پیش‌فرض به کار رود.</p>
+        <p><b>مسیریابی ایستا:</b> مدیر شبکه مسیرها را دستی تعریف می‌کند.</p>
+        <p><b>مسیریابی پویا:</b> روترها با پروتکل‌هایی مانند OSPF یا BGP اطلاعات مسیر را تبادل می‌کنند.</p>
+        <p><b>BGP:</b> پروتکل مسیریابی میان سامانه‌های خودمختار در اینترنت است. انتخاب مسیر فقط بر اساس کوتاه‌ترین فاصله جغرافیایی یا تعداد گام نیست؛ سیاست شبکه، ویژگی‌های مسیر و قواعد محلی نیز اهمیت دارند.</p>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="card">
+        <h2>☁️ سرویس‌ها و زیرساخت‌های پشت اینترنت</h2>
+        <div class="grid-2">
+          <div class="detail-card"><div class="card-title">دیتاسنتر (Data Center)</div><p>ساختمانی مجهز برای نگهداری سرورها، ذخیره‌سازها و تجهیزات شبکه با برق پشتیبان، سرمایش، کنترل دسترسی و ارتباطات پرظرفیت.</p></div>
+          <div class="detail-card"><div class="card-title">رایانش ابری (Cloud)</div><p>ارائه منابع پردازشی، ذخیره‌سازی و نرم‌افزار از طریق شبکه. منابع می‌توانند بر اساس نیاز افزایش یا کاهش یابند.</p></div>
+          <div class="detail-card"><div class="card-title">CDN</div><p>شبکه‌ای از سرورها در نقاط مختلف که محتوا را نزدیک‌تر به کاربران نگه می‌دارند. فایل‌های ثابت مانند تصویر و ویدیو می‌توانند از نزدیک‌ترین نقطه مناسب تحویل شوند.</p></div>
+          <div class="detail-card"><div class="card-title">DNS</div><p>سامانه نام دامنه، نام‌هایی مانند example.com را به رکوردهای مختلف از جمله نشانی IP مرتبط می‌کند. DNS فقط یک دفترچه تلفن ساده نیست و رکوردهای متنوعی دارد.</p></div>
+          <div class="detail-card"><div class="card-title">میزبانی وب (Hosting)</div><p>فضا و منابعی برای اجرای وب‌سایت. میزبانی اشتراکی، سرور مجازی، سرور اختصاصی و خدمات ابری گزینه‌های متفاوتی هستند.</p></div>
+          <div class="detail-card"><div class="card-title">ذخیره‌سازی توزیع‌شده</div><p>داده میان چند سرور یا مرکز نگهداری می‌شود تا ظرفیت، دسترس‌پذیری و تاب‌آوری افزایش یابد. همگام‌سازی و سازگاری داده چالش‌های مهم این معماری‌اند.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>انواع سرویس‌های رایج</h2>
+        <div class="table-wrap"><table><thead><tr><th>سرویس</th><th>کاربرد</th><th>پروتکل یا فناوری نمونه</th></tr></thead><tbody>
+          <tr><td>وب</td><td>نمایش سایت و برنامه وب</td><td>HTTP / HTTPS</td></tr>
+          <tr><td>ایمیل</td><td>ارسال و دریافت پیام</td><td>SMTP، IMAP، POP3</td></tr>
+          <tr><td>نام دامنه</td><td>یافتن اطلاعات دامنه</td><td>DNS</td></tr>
+          <tr><td>زمان شبکه</td><td>هماهنگ‌کردن ساعت دستگاه‌ها</td><td>NTP</td></tr>
+          <tr><td>انتقال فایل</td><td>انتقال داده میان سامانه‌ها</td><td>SFTP، HTTPS</td></tr>
+          <tr><td>مدیریت شبکه</td><td>پایش تجهیزات و وضعیت شبکه</td><td>SNMP، Syslog</td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+
+    <section id="troubleshooting" class="section">
+      <div class="card">
+        <h2>🧰 روش منظم عیب‌یابی شبکه</h2>
+        <p>به‌جای تغییر هم‌زمان چند تنظیم، هر بار یک فرضیه را بررسی کن و نتیجه را یادداشت کن. این روش پیدا کردن علت را آسان‌تر می‌کند.</p>
+        <div class="step-card"><span class="step-num">۱. بررسی فیزیکی</span><p>وضعیت کابل، چراغ‌های دستگاه، برق، اتصال Wi‑Fi و فاصله از نقطه دسترسی را بررسی کن.</p></div>
+        <div class="step-card"><span class="step-num">۲. بررسی شبکه محلی</span><p>ببین دستگاه آدرس IP معتبر گرفته است یا نه و آیا می‌تواند با دروازه پیش‌فرض شبکه ارتباط برقرار کند.</p></div>
+        <div class="step-card"><span class="step-num">۳. بررسی دسترسی بیرونی</span><p>اگر شبکه محلی سالم است، اتصال به مقصدهای شناخته‌شده را بررسی کن. شکست یک مقصد به‌تنهایی اثبات قطع کامل اینترنت نیست.</p></div>
+        <div class="step-card"><span class="step-num">۴. بررسی DNS</span><p>اگر اتصال با IP برقرار است اما نام دامنه باز نمی‌شود، احتمال مشکل در حل نام دامنه وجود دارد.</p></div>
+        <div class="step-card"><span class="step-num">۵. بررسی سرویس</span><p>اگر فقط یک سایت یا برنامه مشکل دارد، وضعیت همان سرویس، گواهی امنیتی، ساعت دستگاه و تنظیمات برنامه را بررسی کن.</p></div>
+      </div>
+      <div class="card">
+        <h2>واژه‌های سنجش کیفیت شبکه</h2>
+        <div class="grid-2">
+          <div class="detail-card"><div class="card-title">سرعت دانلود</div><p>نرخ دریافت داده از شبکه؛ معمولاً با Mbps سنجیده می‌شود. هر ۸ بیت برابر یک بایت است؛ بنابراین Mbps و MB/s یکسان نیستند.</p></div>
+          <div class="detail-card"><div class="card-title">سرعت آپلود</div><p>نرخ ارسال داده از دستگاه به شبکه؛ برای ارسال فایل، تماس تصویری و پشتیبان‌گیری مهم است.</p></div>
+          <div class="detail-card"><div class="card-title">Latency</div><p>مدت زمان رسیدن داده به مقصد یا برگشت آن؛ مقدار دقیق به روش اندازه‌گیری بستگی دارد.</p></div>
+          <div class="detail-card"><div class="card-title">Jitter</div><p>تغییرات تأخیر بسته‌ها در طول زمان؛ نوسان زیاد برای تماس زنده و بازی تعاملی نامطلوب است.</p></div>
+          <div class="detail-card"><div class="card-title">Packet loss</div><p>درصد بسته‌هایی که در مسیر به مقصد نمی‌رسند؛ می‌تواند باعث مکث، افت کیفیت یا ارسال مجدد شود.</p></div>
+          <div class="detail-card"><div class="card-title">Throughput</div><p>نرخ داده مفیدی که واقعاً در یک بازه منتقل می‌شود؛ معمولاً از ظرفیت اسمی لینک کمتر است.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>تفاوت Mbps و MB/s</h2>
+        <p><b>Mbps</b> یعنی مگابیت بر ثانیه و <b>MB/s</b> یعنی مگابایت بر ثانیه. چون هر بایت ۸ بیت است، سرعت ۸۰ مگابیت بر ثانیه در شرایط ایده‌آل معادل ۱۰ مگابایت بر ثانیه است؛ سربار پروتکل‌ها و شرایط واقعی سرعت قابل مشاهده را کمتر می‌کند.</p>
+      </div>
+    </section>
+
+    <section id="safety" class="section">
+      <div class="card">
+        <h2>🛡️ اصول امنیت و حریم خصوصی در اینترنت</h2>
+        <div class="grid-2">
+          <div class="detail-card"><div class="card-title">رمز عبور یکتا</div><p>برای هر حساب رمز متفاوت و طولانی استفاده کن. استفاده مجدد از یک رمز باعث می‌شود افشای یک حساب، حساب‌های دیگر را هم در معرض خطر قرار دهد.</p></div>
+          <div class="detail-card"><div class="card-title">احراز هویت چندمرحله‌ای</div><p>در کنار رمز عبور، یک عامل تأیید دیگر اضافه می‌کند. روش‌های مقاوم در برابر فیشینگ در صورت پشتیبانی سرویس انتخاب بهتری هستند.</p></div>
+          <div class="detail-card"><div class="card-title">به‌روزرسانی</div><p>سیستم‌عامل، مرورگر و برنامه‌ها را از مسیر رسمی به‌روز نگه دار؛ به‌روزرسانی‌ها اغلب آسیب‌پذیری‌های شناخته‌شده را اصلاح می‌کنند.</p></div>
+          <div class="detail-card"><div class="card-title">HTTPS و گواهی</div><p>HTTPS ارتباط مرورگر و سایت را رمزنگاری می‌کند و هویت دامنه را با گواهی بررسی می‌کند؛ اما به‌تنهایی قابل اعتماد بودن محتوای سایت را تضمین نمی‌کند.</p></div>
+          <div class="detail-card"><div class="card-title">فیشینگ</div><p>پیام‌های فوری، لینک‌های ناشناس و درخواست اطلاعات محرمانه را با دقت بررسی کن. نشانی دامنه را از منبع معتبر کنترل کن.</p></div>
+          <div class="detail-card"><div class="card-title">پشتیبان‌گیری</div><p>از فایل‌های مهم نسخه پشتیبان جداگانه داشته باش و گاهی بازیابی آن را آزمایش کن.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>چند تصور اشتباه رایج</h2>
+        <ul class="detail-list">
+          <li><b>قفل HTTPS یعنی سایت حتماً معتبر است؟</b> خیر؛ فقط درباره رمزنگاری مسیر و احراز هویت دامنه اطلاعات می‌دهد.</li>
+          <li><b>حالت ناشناس مرورگر همه چیز را مخفی می‌کند؟</b> خیر؛ بیشتر برای محدودکردن ذخیره سابقه و داده‌های محلی در همان نشست است.</li>
+          <li><b>آنتی‌ویروس جای به‌روزرسانی را می‌گیرد؟</b> خیر؛ هر دو بخشی از دفاع چندلایه‌اند.</li>
+          <li><b>هر Wi‑Fi عمومی امن است؟</b> خیر؛ شبکه ناشناس را با احتیاط استفاده کن و اطلاعات حساس را فقط در سرویس‌های معتبر و رمزنگاری‌شده وارد کن.</li>
+          <li><b>VPN ناشناس‌بودن کامل می‌دهد؟</b> خیر؛ اعتماد به ارائه‌دهنده، تنظیمات دستگاه، حساب‌های واردشده و اثرانگشت مرورگر همچنان مهم‌اند.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="learning" class="section">
+      <div class="card">
+        <h2>🎓 مسیر پیشنهادی یادگیری شبکه</h2>
+        <div class="timeline">
+          <div class="tl-item"><span class="tl-year">مرحله ۱ ـ مبانی</span>مفهوم اینترنت، شبکه محلی، مودم، روتر، سوئیچ، IP و DNS را یاد بگیر.</div>
+          <div class="tl-item"><span class="tl-year">مرحله ۲ ـ انتقال داده</span>مدل OSI، TCP/IP، پورت‌ها، TCP، UDP و مفهوم بسته و فریم را تمرین کن.</div>
+          <div class="tl-item"><span class="tl-year">مرحله ۳ ـ شبکه محلی</span>Ethernet، Wi‑Fi، کابل‌ها، آدرس MAC، DHCP و Subnet را مطالعه کن.</div>
+          <div class="tl-item"><span class="tl-year">مرحله ۴ ـ سرویس‌ها</span>HTTP، TLS، DNS، ایمیل، وب‌سرور، میزبانی و CDN را بشناس.</div>
+          <div class="tl-item"><span class="tl-year">مرحله ۵ ـ امنیت و پایش</span>اصول امنیت، فایروال، ثبت رخدادها، پایش کیفیت و عیب‌یابی را یاد بگیر.</div>
+          <div class="tl-item"><span class="tl-year">مرحله ۶ ـ مباحث پیشرفته</span>مسیریابی پویا، IPv6، شبکه ابری، مجازی‌سازی، SDN و معماری دیتاسنتر را دنبال کن.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>واژه‌نامه تکمیلی</h2>
+        <p>این بخش در کنار فرهنگ اصطلاحات اصلی قرار می‌گیرد. برای یافتن واژه‌ها از جستجوی فرهنگ اصطلاحات استفاده کن.</p>
+        <div class="grid-3">
+          <div class="detail-card"><b>DHCP</b><p>اختصاص خودکار تنظیمات IP به دستگاه‌ها.</p></div>
+          <div class="detail-card"><b>ARP</b><p>یافتن آدرس MAC متناظر با IPv4 در شبکه محلی.</p></div>
+          <div class="detail-card"><b>ICMP</b><p>پیام‌های کنترلی و خطا در شبکه IP؛ ابزارهای بررسی اتصال از آن استفاده می‌کنند.</p></div>
+          <div class="detail-card"><b>MTU</b><p>بیشترین اندازه واحد انتقال در یک پیوند بدون قطعه‌بندی در همان لایه.</p></div>
+          <div class="detail-card"><b>VLAN</b><p>تقسیم منطقی یک شبکه سوئیچ‌شده به شبکه‌های مجزا.</p></div>
+          <div class="detail-card"><b>PoE</b><p>انتقال برق و داده از طریق یک کابل اترنت سازگار.</p></div>
+          <div class="detail-card"><b>QoS</b><p>سیاست‌های مدیریت اولویت و کیفیت ترافیک شبکه.</p></div>
+          <div class="detail-card"><b>Anycast</b><p>اعلام یک نشانی از چند نقطه؛ مسیریابی کاربر را به یکی از نقاط مناسب می‌رساند.</p></div>
+          <div class="detail-card"><b>Load Balancer</b><p>توزیع درخواست‌ها میان چند سرور برای مدیریت بار و دسترس‌پذیری.</p></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 7. GLOSSARY -->
     <section id="glossary" class="section">
       <div class="card">
@@ -811,6 +1090,19 @@
           <div class="detail-card"><div class="card-title">BGP</div><p>پروتکل تصمیم‌گیری روترهای بزرگ برای انتخاب مسیر بین شبکه‌ها.</p></div>
           <div class="detail-card"><div class="card-title">NAT</div><p>ترجمه آدرس‌های داخلی خانه به IP عمومی برای اشتراک اینترنت.</p></div>
           <div class="detail-card"><div class="card-title">CDN</div><p>سرورهای نزدیک به کاربر که نسخه کش‌شده سایت را سریع‌تر تحویل می‌دهند.</p></div>
+
+          <div class="detail-card"><div class="card-title">DHCP</div><p>اختصاص خودکار آدرس IP و تنظیمات شبکه به دستگاه‌ها.</p></div>
+          <div class="detail-card"><div class="card-title">ARP</div><p>پروتکل یافتن آدرس MAC متناظر با IPv4 در شبکه محلی.</p></div>
+          <div class="detail-card"><div class="card-title">ICMP</div><p>پیام‌های کنترلی و خطا در شبکه IP؛ ابزارهای بررسی اتصال از آن استفاده می‌کنند.</p></div>
+          <div class="detail-card"><div class="card-title">MTU</div><p>حداکثر اندازه واحد انتقال در یک پیوند.</p></div>
+          <div class="detail-card"><div class="card-title">VLAN</div><p>تقسیم منطقی شبکه محلی به بخش‌های مجزا.</p></div>
+          <div class="detail-card"><div class="card-title">PoE</div><p>انتقال برق و داده از طریق کابل اترنت سازگار.</p></div>
+          <div class="detail-card"><div class="card-title">QoS</div><p>مدیریت اولویت و کیفیت ترافیک شبکه.</p></div>
+          <div class="detail-card"><div class="card-title">QUIC</div><p>پروتکل انتقال مدرن بر پایه UDP که HTTP/3 از آن استفاده می‌کند.</p></div>
+          <div class="detail-card"><div class="card-title">TLS</div><p>پروتکل امنیتی برای ایجاد کانال رمزنگاری‌شده و احراز هویت.</p></div>
+          <div class="detail-card"><div class="card-title">SNI</div><p>افزونه TLS برای اعلام نام میزبان موردنظر در آغاز اتصال.</p></div>
+          <div class="detail-card"><div class="card-title">Reverse Proxy</div><p>واسطی در سمت سرور که درخواست‌های کاربران را به سرویس‌های پشت‌صحنه هدایت می‌کند.</p></div>
+          <div class="detail-card"><div class="card-title">Load Balancing</div><p>توزیع بار میان چند سرور یا منبع.</p></div>
         </div>
       </div>
     </section>
@@ -818,15 +1110,15 @@
     <!-- 8. SIMULATOR -->
     <section id="simulator" class="section">
       <div class="card">
-        <h2>🧪 شبیه‌ساز تعاملی DNS، IP و تونل VPN</h2>
+        <h2>🧪 مدل آموزشی مسیر درخواست در اینترنت</h2>
         <div class="sim-controls">
           <input type="text" id="domainInput" value="example.com" placeholder="نام دامنه" />
           <select id="modeSelect">
             <option value="direct">اتصال مستقیم</option>
             <option value="proxy">Proxy (SOCKS5 / HTTPS)</option>
-            <option value="vpn">VPN (تونل AES-256)</option>
+            <option value="vpn">VPN (تونل رمزنگاری‌شده)</option>
           </select>
-          <button class="btn-sim" onclick="runSim()">شروع شبیه‌سازی</button>
+          <button class="btn-sim" onclick="runSim()">نمایش مراحل</button>
         </div>
         <div class="flow">
           <div class="node" id="n-user"><strong>دستگاه شما</strong><br><small class="ltr">192.168.1.24</small></div>
@@ -837,7 +1129,7 @@
           <div class="arrow">⬇</div>
           <div class="node" id="n-srv"><strong>سرور مقصد</strong><br><small id="srv-sub">پورت 443</small></div>
         </div>
-        <div class="log-box" id="simLog">منتظر دستور شما برای شروع شبیه‌سازی...</div>
+        <div class="log-box" id="simLog">نام دامنه را وارد کن؛ این بخش مسیر را به‌صورت آموزشی نمایش می‌دهد و DNS واقعی انجام نمی‌دهد.</div>
       </div>
     </section>
   </main>
@@ -853,7 +1145,17 @@
       'ip-dns': 'IP، DNS و پورت‌ها',
       'vpn-proxy': 'VPN، Proxy و پروتکل‌ها',
       glossary: 'فرهنگ اصطلاحات',
-      simulator: 'شبیه‌ساز تعاملی'
+      simulator: 'شبیه‌ساز تعاملی',
+      osi: 'مدل OSI و TCP/IP',
+      hardware: 'تجهیزات و توپولوژی شبکه',
+      cabling: 'کابل‌ها و فیبر نوری',
+      wifi: 'Wi‑Fi و شبکه بی‌سیم',
+      web: 'وب، مرورگر و سرورها',
+      addressing: 'Subnet و مسیریابی',
+      services: 'سرویس‌های اینترنتی',
+      troubleshooting: 'عیب‌یابی و کیفیت شبکه',
+      safety: 'امنیت و حریم خصوصی',
+      learning: 'مسیر یادگیری و منابع'
     };
 
     function toggleDropdown(event) {
@@ -871,7 +1173,13 @@
       }
     });
 
-    function selectTab(id) {
+    function selectTab(id, addHistory = true) {
+      if (!document.getElementById(id)) return;
+      activeSectionId = id;
+      if (addHistory && history.state?.internetSection !== id) {
+        history.pushState({ internetSection: id }, '', location.pathname + location.search + '#' + id);
+      }
+      window.__libraryBackDepth = id === 'history' ? 0 : 1;
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       document.querySelectorAll('.dropdown-item').forEach(item => {
@@ -881,7 +1189,7 @@
       const wrap = document.getElementById('sectionDropdown');
       wrap.classList.remove('open');
       wrap.querySelector('.dropdown-btn').setAttribute('aria-expanded', 'false');
-      window.scrollTo({ top: document.querySelector('nav').offsetTop, behavior: 'smooth' });
+      window.scrollTo({ top: document.querySelector('nav').offsetTop, behavior: addHistory ? 'smooth' : 'auto' });
     }
 
     function filterGlossary() {
@@ -891,56 +1199,63 @@
       });
     }
 
-    const dnsMap = {
-      'example.com': '93.184.216.34',
-      'google.com': '142.250.185.78',
-      'github.com': '140.82.121.3',
-      'wikipedia.org': '185.15.59.224'
-    };
 
+    let simTimers = [];
     function runSim() {
-      const domain = (document.getElementById('domainInput').value || 'example.com').trim().toLowerCase();
+      simTimers.forEach(clearTimeout);
+      simTimers = [];
+      const domain = (document.getElementById('domainInput').value || '').trim().toLowerCase();
       const mode = document.getElementById('modeSelect').value;
-      const ip = dnsMap[domain] || `104.${Math.floor(Math.random()*180)+20}.${Math.floor(Math.random()*220)}.${Math.floor(Math.random()*240)+1}`;
-
-      const nodes = ['n-user', 'n-dns', 'n-mid', 'n-srv'].map(id => document.getElementById(id));
-      nodes.forEach(n => n.classList.remove('active-step', 'vpn-step'));
-
-      const midTitle = document.getElementById('mid-title');
-      const midSub = document.getElementById('mid-sub');
-      const srvSub = document.getElementById('srv-sub');
       const log = document.getElementById('simLog');
-
-      if (mode === 'direct') {
-        midTitle.textContent = 'ISP';
-        midSub.textContent = 'مستقیم';
-      } else if (mode === 'proxy') {
-        midTitle.textContent = 'Proxy';
-        midSub.textContent = 'SOCKS5 / 1080';
-      } else {
-        midTitle.textContent = 'VPN Tunnel';
-        midSub.textContent = 'AES-256';
+      const nodes = ['n-user','n-dns','n-mid','n-srv'].map(id => document.getElementById(id));
+      nodes.forEach(n => n.classList.remove('active-step','vpn-step'));
+      if (!/^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(domain)) {
+        log.textContent = 'لطفاً یک نام دامنه معتبر مانند example.com وارد کن. این شبیه‌ساز آموزشی است و به DNS واقعی متصل نمی‌شود.';
+        return;
       }
-
-      srvSub.innerHTML = `<span class="ltr">${ip}:443</span>`;
-      log.innerHTML = `[1] درخواست برای <b>${domain}</b> ارسال شد.`;
-
-      setTimeout(() => {
-        nodes[0].classList.add('active-step');
-        nodes[1].classList.add('active-step');
-        log.innerHTML += `<br>[2] DNS دامنه را به <b>${ip}</b> ترجمه کرد.`;
-      }, 500);
-
-      setTimeout(() => {
-        nodes[2].classList.add(mode === 'vpn' ? 'vpn-step' : 'active-step');
-        log.innerHTML += `<br>[3] عبور از مسیر ${mode === 'vpn' ? 'تونل رمزنگاری‌شده VPN' : mode === 'proxy' ? 'پروکسی' : 'مستقیم'}.`;
-      }, 1150);
-
-      setTimeout(() => {
-        nodes[3].classList.add('active-step');
-        log.innerHTML += `<br>[4] اتصال به ${ip}:443 برقرار شد. ✔`;
-      }, 1800);
+      document.getElementById('mid-title').textContent = mode === 'vpn' ? 'VPN Gateway' : mode === 'proxy' ? 'Proxy Server' : 'ISP / Router';
+      document.getElementById('mid-sub').textContent = mode === 'vpn' ? 'کانال رمزنگاری‌شده (مفهومی)' : mode === 'proxy' ? 'واسطه برنامه' : 'مسیر مستقیم';
+      document.getElementById('srv-sub').textContent = 'مقصد: ' + domain;
+      log.textContent = 'مدل آموزشی مسیر درخواست برای ' + domain + ' آغاز شد؛ هیچ IP واقعی جستجو نشده است.';
+      const messages = [
+        '۱) دستگاه درخواست برنامه را آماده می‌کند.',
+        '۲) در یک اتصال واقعی، DNS رکوردهای دامنه را از resolver دریافت می‌کند؛ این نمایش پاسخ ساختگی تولید نمی‌کند.',
+        mode === 'vpn' ? '۳) در این مدل، ترافیک از یک تونل رمزنگاری‌شده عبور می‌کند؛ جزئیات به پروتکل و پیکربندی بستگی دارد.' : mode === 'proxy' ? '۳) در این مدل، برنامه درخواست را به یک سرور واسطه می‌فرستد؛ پروکسی به‌تنهایی تضمین‌کننده رمزنگاری نیست.' : '۳) بسته‌ها از روتر و شبکه ارائه‌دهنده به سمت مقصد هدایت می‌شوند.',
+        '۴) سرور مقصد درخواست را دریافت می‌کند و پاسخ را برمی‌گرداند. این شبیه‌سازی، تبادل واقعی شبکه انجام نمی‌دهد.'
+      ];
+      log.textContent = messages[0];
+      simTimers.push(setTimeout(() => { nodes[0].classList.add('active-step'); nodes[1].classList.add('active-step'); log.textContent += '\\n' + messages[1]; }, 450));
+      simTimers.push(setTimeout(() => { nodes[2].classList.add(mode === 'vpn' ? 'vpn-step' : 'active-step'); log.textContent += '\\n' + messages[2]; }, 950));
+      simTimers.push(setTimeout(() => { nodes[3].classList.add('active-step'); log.textContent += '\\n' + messages[3]; }, 1450));
     }
+
+    // Android physical Back: first close transient UI, then return through section history.
+    let activeSectionId = 'history';
+    history.replaceState({ internetHome: true, internetSection: 'history' }, '', location.pathname + location.search + '#history');
+    window.__libraryBackDepth = 0;
+    window.__libraryHandleAndroidBack = function () {
+      const wrap = document.getElementById('sectionDropdown');
+      if (wrap && wrap.classList.contains('open')) {
+        wrap.classList.remove('open');
+        const btn = wrap.querySelector('.dropdown-btn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        return true;
+      }
+      if (activeSectionId !== 'history') {
+        history.back();
+        return true;
+      }
+      return false;
+    };
+    window.addEventListener('popstate', function (event) {
+      const target = event.state && event.state.internetSection;
+      if (target && document.getElementById(target)) {
+        selectTab(target, false);
+      } else {
+        selectTab('history', false);
+      }
+    });
+
   </script>
 </body>
 </html>
