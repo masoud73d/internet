@@ -1417,7 +1417,11 @@
 
     // Android physical Back: first close transient UI, then return through section history.
     let activeSectionId = 'history';
+    // هر بار ورود تازه به پروژه از ابتدای صفحه شروع شود؛ موقعیت اسکرول قبلی مرورگر/وب‌ویو بازیابی نشود.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     history.replaceState({ internetHome: true, internetSection: 'history' }, '', location.pathname + location.search + '#history');
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, 0)));
     window.__libraryBackDepth = 0;
     window.__libraryHandleAndroidBack = function () {
       const wrap = document.getElementById('sectionDropdown');
