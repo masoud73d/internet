@@ -574,6 +574,7 @@
         <button type="button" class="dropdown-item" data-tab="services" onclick="selectTab('services')"><span>سرویس‌های اینترنتی</span><span class="dropdown-tag">Cloud</span></button>
         <button type="button" class="dropdown-item" data-tab="troubleshooting" onclick="selectTab('troubleshooting')"><span>عیب‌یابی و کیفیت شبکه</span><span class="dropdown-tag">آزمایشگاه</span></button>
         <button type="button" class="dropdown-item" data-tab="safety" onclick="selectTab('safety')"><span>امنیت و حریم خصوصی</span><span class="dropdown-tag">ایمنی</span></button>
+        <button type="button" class="dropdown-item" data-tab="cybersecurity" onclick="selectTab('cybersecurity')"><span>حملات سایبری و انواع Injection</span><span class="dropdown-tag">امنیت پیشرفته</span></button>
         <button type="button" class="dropdown-item" data-tab="learning" onclick="selectTab('learning')"><span>مسیر یادگیری و منابع</span><span class="dropdown-tag">راهنما</span></button>
 
         <div class="dropdown-group-label">مرجع و آزمایشگاه</div>
@@ -1048,6 +1049,138 @@
       </div>
     </section>
 
+
+    <section id="cybersecurity" class="section">
+      <div class="card">
+        <h2>🛡️ امنیت سایبری دقیقاً چیست؟</h2>
+        <p>امنیت سایبری مجموعه‌ای از روش‌ها، فناوری‌ها و فرایندها برای محافظت از دستگاه‌ها، شبکه‌ها، برنامه‌ها و داده‌ها در برابر دسترسی غیرمجاز، خرابکاری، سرقت یا اختلال است. امنیت فقط نصب آنتی‌ویروس نیست؛ باید از حساب کاربری، شبکه، سرور، برنامه، نسخه پشتیبان و رفتار کاربران هم‌زمان مراقبت کرد.</p>
+        <div class="simple-note">نکته مهم: «شناخت حمله» با «اجرای حمله» فرق دارد. مطالب این فصل برای یادگیری، تشخیص خطر و دفاع از سامانه‌هایی است که مالک آن‌ها هستیم یا اجازه بررسی‌شان را داریم.</div>
+      </div>
+
+      <div class="card">
+        <h2>🧩 اصطلاح Injector و تفاوت ابزارها با آسیب‌پذیری‌ها</h2>
+        <div class="grid-2">
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">HTTP Injector</span><span class="badge b-cyan">ابزار تونل‌سازی</span></div>
+            <p>این نام معمولاً برای برنامه‌هایی به‌کار می‌رود که تنظیمات اتصال تونلی را مدیریت می‌کنند. بسته به سرویس و پیکربندی، ممکن است از مفاهیمی مانند SSH، TLS، پراکسی یا تونل‌سازی ترافیک استفاده شود.</p>
+            <p>HTTP Injector به‌خودی‌خود نام یک حمله یا آسیب‌پذیری وب نیست. وجود واژه «Injector» در نام برنامه به معنی SQL Injection یا نفوذ به سرور نیست.</p>
+          </div>
+          <div class="detail-card">
+            <div class="card-head"><span class="card-title">SQL Injection</span><span class="badge b-red">آسیب‌پذیری برنامه</span></div>
+            <p>وقتی برنامه ورودی کنترل‌نشده کاربر را به‌عنوان بخشی از دستور پایگاه داده تفسیر کند، ممکن است منطق پرس‌وجو تغییر کند. پیامد آن می‌تواند افشای اطلاعات، تغییر داده یا مختل‌شدن پایگاه داده باشد.</p>
+            <p>«SQL Injector» اصطلاح دقیقی برای یک خانواده مستقل از ابزارها نیست؛ معمولاً منظور فرد، ابزار ارزیابی امنیت یا حمله‌ای است که آسیب‌پذیری SQL Injection را بررسی می‌کند.</p>
+          </div>
+        </div>
+        <p>پسوند یا نام یک ابزار به‌تنهایی چیزی درباره قانونی یا مخرب بودن استفاده از آن ثابت نمی‌کند. معیار اصلی، مجوز مالک سامانه و هدف استفاده است.</p>
+      </div>
+
+      <div class="card">
+        <h2>🔎 خانواده‌های مهم Injection</h2>
+        <p>Injection زمانی رخ می‌دهد که داده ورودی به‌درستی از دستور یا زبان اجرایی جدا نشده باشد. نوع آسیب‌پذیری به بخشی بستگی دارد که ورودی را تفسیر می‌کند.</p>
+        <div class="grid-2">
+          <div class="detail-card"><div class="card-head"><span class="card-title">SQL Injection</span><span class="badge b-red">پایگاه داده رابطه‌ای</span></div><p>به منطق پرس‌وجوهای SQL مربوط است. ممکن است اطلاعات خوانده یا تغییر داده شوند. دفاع اصلی: پرس‌وجوی پارامتری، جداسازی داده از دستور و محدودکردن سطح دسترسی حساب پایگاه داده.</p></div>
+          <div class="detail-card"><div class="card-head"><span class="card-title">NoSQL Injection</span><span class="badge b-red">پایگاه داده NoSQL</span></div><p>در برنامه‌هایی رخ می‌دهد که ورودی کاربر را بدون کنترل مناسب به فیلترها یا عملگرهای پایگاه داده NoSQL می‌سپارند. دفاع: اعتبارسنجی ساختار ورودی، استفاده از API امن و محدودکردن عملگرهای مجاز.</p></div>
+          <div class="detail-card"><div class="card-head"><span class="card-title">Cross-Site Scripting (XSS)</span><span class="badge b-amber">مرورگر</span></div><p>داده نامطمئن به‌صورت محتوای اجرایی در صفحه وب نمایش داده می‌شود. ممکن است تجربه کاربر یا نشست او را در معرض خطر قرار دهد. دفاع: خروجی‌گذاری متناسب با زمینه، پاک‌سازی HTML در موارد لازم و سیاست امنیت محتوا (CSP).</p></div>
+          <div class="detail-card"><div class="card-head"><span class="card-title">OS Command Injection</span><span class="badge b-red">سیستم‌عامل</span></div><p>برنامه ورودی را ناخواسته وارد فرمان سیستم‌عامل می‌کند. دفاع: تا حد امکان از اجرای shell اجتناب شود، APIهای امن فراخوانی شوند و ورودی‌ها به فهرست مقادیر مجاز محدود شوند.</p></div>
+          <div class="detail-card"><div class="card-head"><span class="card-title">LDAP Injection</span><span class="badge b-amber">سرویس هویت</span></div><p>در ساخت فیلترهای جست‌وجوی LDAP با داده کنترل‌نشده رخ می‌دهد و می‌تواند جست‌وجو یا کنترل دسترسی را دچار خطا کند. دفاع: APIهای امن و کدگذاری متناسب با قواعد LDAP.</p></div>
+          <div class="detail-card"><div class="card-head"><span class="card-title">XPath Injection</span><span class="badge b-amber">داده XML</span></div><p>در برنامه‌هایی مطرح است که عبارت XPath را با ورودی کنترل‌نشده می‌سازند. دفاع: پارامتری‌سازی در صورت پشتیبانی، اعتبارسنجی و پرهیز از اتصال رشته‌های خام.</p></div>
+          <div class="detail-card"><div class="card-head"><span class="card-title">Template Injection</span><span class="badge b-red">موتور قالب</span></div><p>وقتی ورودی کاربر به‌عنوان دستور یا عبارت موتور قالب تفسیر شود. بسته به محیط، ممکن است اطلاعات داخلی افشا شود. دفاع: قالب ثابت، داده جدا از قالب و محدودکردن قابلیت‌های موتور.</p></div>
+          <div class="detail-card"><div class="card-head"><span class="card-title">XML / Entity Injection</span><span class="badge b-amber">پردازش XML</span></div><p>پیکربندی ناامن تجزیه‌گر XML می‌تواند باعث دسترسی ناخواسته به منابع یا افشای داده شود. یکی از موضوعات مرتبط XXE است. دفاع: غیرفعال‌کردن قابلیت‌های غیرضروری پردازش موجودیت خارجی و به‌روزرسانی کتابخانه XML.</p></div>
+          <div class="detail-card"><div class="card-head"><span class="card-title">ORM / Expression Injection</span><span class="badge b-amber">لایه برنامه</span></div><p>استفاده نادرست از زبان پرس‌وجوی ORM یا موتورهای ارزیابی عبارت نیز می‌تواند خطر تزریق ایجاد کند. استفاده از ORM به‌تنهایی تضمین امنیت نیست؛ ساخت رشته‌های پویا همچنان باید امن باشد.</p></div>
+          <div class="detail-card"><div class="card-head"><span class="card-title">HTTP Header / CRLF Injection</span><span class="badge b-amber">سرآیند HTTP</span></div><p>ورودی کنترل‌نشده در ساخت سرآیندهای پاسخ HTTP می‌تواند باعث تفسیر نادرست پاسخ یا دست‌کاری رفتار برنامه شود. دفاع: استفاده از APIهای استاندارد سرآیند و ردکردن نویسه‌های نامعتبر.</p></div>
+        </div>
+        <div class="simple-note">همه موارد بالا یک روش واحد ندارند. برای هر زبان و مفسر باید از روش دفاعی مخصوص همان فناوری استفاده کرد.</div>
+      </div>
+
+      <div class="card">
+        <h2>🌐 حملات رایج علیه شبکه و سرویس‌های اینترنتی</h2>
+        <div class="grid-2">
+          <div class="detail-card"><div class="card-title">فیشینگ (Phishing)</div><p>ساخت پیام یا صفحه جعلی برای فریب کاربر و گرفتن اطلاعات حساس. نشانه‌ها: دامنه شبیه‌سازی‌شده، درخواست فوری، پیوست غیرمنتظره یا درخواست رمز و کد تأیید. دفاع: بررسی مستقل نشانی سایت و فعال‌سازی MFA مقاوم در برابر فیشینگ.</p></div>
+          <div class="detail-card"><div class="card-title">بدافزار (Malware)</div><p>نام کلی نرم‌افزارهای مخرب مانند جاسوس‌افزار، تروجان و کرم است. ممکن است اطلاعات را سرقت کند یا عملکرد دستگاه را مختل سازد. دفاع: نصب از منابع معتبر، به‌روزرسانی و محدودکردن مجوز برنامه‌ها.</p></div>
+          <div class="detail-card"><div class="card-title">باج‌افزار (Ransomware)</div><p>نوعی بدافزار که دسترسی به داده‌ها را مختل و برای بازگرداندن آن درخواست باج می‌کند. دفاع: نسخه پشتیبان جدا و آزمایش‌شده، به‌روزرسانی، محدودسازی دسترسی و برنامه واکنش به حادثه.</p></div>
+          <div class="detail-card"><div class="card-title">حمله منع سرویس (DoS / DDoS)</div><p>با مصرف منابع یا ایجاد حجم زیاد درخواست، دسترس‌پذیری سرویس را مختل می‌کند. در DDoS ترافیک از منابع متعدد می‌آید. دفاع: فیلتر ترافیک، محدودسازی نرخ، توزیع بار و خدمات مقابله با DDoS.</p></div>
+          <div class="detail-card"><div class="card-title">مرد میانی (MITM)</div><p>ارتباط میان دو طرف در معرض شنود یا دست‌کاری قرار می‌گیرد؛ معمولاً وقتی احراز هویت یا رمزنگاری درست انجام نشده باشد. دفاع: HTTPS معتبر، بررسی هشدار گواهی و پرهیز از نادیده‌گرفتن خطاهای امنیتی.</p></div>
+          <div class="detail-card"><div class="card-title">جعل DNS و مسموم‌سازی کش</div><p>پاسخ یا داده ذخیره‌شده DNS دست‌کاری می‌شود تا نام دامنه به مقصد نادرست برسد. دفاع: به‌روزرسانی resolver، کنترل امنیت DNS و استفاده از سازوکارهای اعتبارسنجی مانند DNSSEC در محیط‌های پشتیبانی‌شده.</p></div>
+          <div class="detail-card"><div class="card-title">سرقت نشست (Session Hijacking)</div><p>مهاجم ممکن است به شناسه نشست یا نشست فعال کاربر دسترسی پیدا کند. دفاع: کوکی‌های Secure و HttpOnly و SameSite، TLS، انقضای نشست و چرخش شناسه پس از ورود.</p></div>
+          <div class="detail-card"><div class="card-title">حدس و بازاستفاده رمز</div><p>در حملات حدس رمز یا Credential Stuffing از رمزهای ضعیف یا افشاشده قبلی سوءاستفاده می‌شود. دفاع: رمز یکتا، مدیر رمز، MFA و محدودسازی تلاش‌های ورود.</p></div>
+          <div class="detail-card"><div class="card-title">حمله زنجیره تأمین</div><p>یک وابستگی نرم‌افزاری، به‌روزرسانی یا ارائه‌دهنده مورداعتماد آلوده یا آسیب‌پذیر می‌شود و از مسیر آن چند سازمان در معرض خطر قرار می‌گیرند. دفاع: ارزیابی وابستگی‌ها، امضای بسته‌ها و کنترل فرایند انتشار.</p></div>
+          <div class="detail-card"><div class="card-title">آسیب‌پذیری روز صفر (Zero-day)</div><p>نقصی که پیش از وجود اصلاحیه قابل استفاده باشد یا هنوز به‌طور عمومی اصلاح نشده باشد. دفاع: کاهش سطح دسترسی، پایش، جداسازی سرویس‌ها و نصب سریع اصلاحیه پس از انتشار.</p></div>
+          <div class="detail-card"><div class="card-title">بات‌نت (Botnet)</div><p>مجموعه‌ای از دستگاه‌های آلوده است که بدون اطلاع مالک می‌توانند تحت کنترل هماهنگ قرار گیرند؛ گاهی برای ارسال هرزنامه یا اختلال سرویس استفاده می‌شود. دفاع: به‌روزرسانی تجهیزات، تغییر رمزهای پیش‌فرض و غیرفعال‌کردن سرویس‌های غیرضروری.</p></div>
+          <div class="detail-card"><div class="card-title">تهدید داخلی</div><p>خطر ممکن است از حساب یا فردی با دسترسی مجاز، بر اثر اشتباه یا سوءاستفاده عمدی ایجاد شود. دفاع: حداقل دسترسی لازم، ثبت رخدادها، تفکیک وظایف و بازبینی دوره‌ای مجوزها.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧭 تفاوت مفاهیم مهم در امنیت</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>مفهوم</th><th>معنی</th><th>نمونه کاربرد</th></tr></thead>
+            <tbody>
+              <tr><td>تهدید (Threat)</td><td>عامل یا رویدادی که می‌تواند آسیب ایجاد کند</td><td>فرد مهاجم، بدافزار یا خطای انسانی</td></tr>
+              <tr><td>آسیب‌پذیری (Vulnerability)</td><td>ضعف فنی یا فرایندی</td><td>نرم‌افزار اصلاح‌نشده یا کنترل دسترسی ناقص</td></tr>
+              <tr><td>بهره‌برداری (Exploit)</td><td>استفاده از یک ضعف برای ایجاد اثر ناخواسته</td><td>سوءاستفاده از نقص در محیط مجازِ آزمایش</td></tr>
+              <tr><td>ریسک (Risk)</td><td>ترکیبی از احتمال و پیامد</td><td>احتمال افشای داده مشتریان</td></tr>
+              <tr><td>سطح حمله (Attack Surface)</td><td>همه نقاطی که ممکن است در معرض تهدید باشند</td><td>پورت‌ها، حساب‌ها، APIها و سرویس‌های عمومی</td></tr>
+              <tr><td>وصله امنیتی (Patch)</td><td>به‌روزرسانی اصلاح‌کننده نقص</td><td>نسخه جدید سیستم‌عامل یا کتابخانه</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧰 ابزارها و سامانه‌های دفاعی چه کاری می‌کنند؟</h2>
+        <div class="grid-2">
+          <div class="detail-card"><div class="card-title">Firewall</div><p>ترافیک شبکه را بر اساس سیاست‌های تعریف‌شده اجازه می‌دهد یا مسدود می‌کند. فایروال جایگزین احراز هویت و به‌روزرسانی نیست.</p></div>
+          <div class="detail-card"><div class="card-title">WAF</div><p>لایه‌ای برای محافظت از برنامه وب است که برخی درخواست‌های مشکوک را بر اساس قواعد و تحلیل ترافیک شناسایی یا محدود می‌کند.</p></div>
+          <div class="detail-card"><div class="card-title">IDS / IPS</div><p>IDS رخدادهای مشکوک را تشخیص و گزارش می‌کند؛ IPS می‌تواند طبق سیاست، بخشی از ترافیک را نیز مسدود کند.</p></div>
+          <div class="detail-card"><div class="card-title">EDR</div><p>رفتار دستگاه‌های کاربر و سرورها را پایش می‌کند تا نشانه‌های فعالیت مشکوک شناسایی و بررسی شوند.</p></div>
+          <div class="detail-card"><div class="card-title">SIEM</div><p>گزارش‌ها و رخدادهای چند سامانه را جمع‌آوری و هم‌بسته می‌کند تا تیم امنیت تصویر کامل‌تری از اتفاقات داشته باشد.</p></div>
+          <div class="detail-card"><div class="card-title">SAST / DAST / SCA</div><p>SAST کد را بررسی می‌کند؛ DAST رفتار برنامه در حال اجرا را می‌سنجد؛ SCA وابستگی‌ها و کتابخانه‌های نرم‌افزاری را از نظر ریسک و آسیب‌پذیری بررسی می‌کند.</p></div>
+          <div class="detail-card"><div class="card-title">اسکنر آسیب‌پذیری</div><p>سامانه‌ها و نسخه‌های نرم‌افزار را برای یافتن ضعف‌های شناخته‌شده بررسی می‌کند. نتیجه باید توسط متخصص ارزیابی شود؛ اسکن به‌تنهایی اثبات‌کننده نفوذ نیست.</p></div>
+          <div class="detail-card"><div class="card-title">سامانه پشتیبان‌گیری</div><p>نسخه‌های قابل بازیابی از اطلاعات نگه می‌دارد. نسخه پشتیبان باید جدا از محیط اصلی محافظت و بازیابی آن به‌طور دوره‌ای آزمایش شود.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔐 اصول دفاع از شبکه و برنامه</h2>
+        <ol class="detail-list">
+          <li><strong>حداقل دسترسی:</strong> هر حساب فقط مجوزهایی را داشته باشد که برای کارش لازم است.</li>
+          <li><strong>احراز هویت چندمرحله‌ای:</strong> برای حساب‌های مهم فعال باشد؛ روش‌های مقاوم در برابر فیشینگ بهترند.</li>
+          <li><strong>به‌روزرسانی منظم:</strong> سیستم‌عامل، روتر، سرور، CMS و کتابخانه‌ها وصله امنیتی دریافت کنند.</li>
+          <li><strong>جداسازی شبکه:</strong> شبکه مهمان، کاربران، سرورها و تجهیزات حساس در صورت نیاز از هم جدا شوند.</li>
+          <li><strong>رمزنگاری:</strong> داده در انتقال و در حالت ذخیره‌شده، متناسب با حساسیت آن محافظت شود.</li>
+          <li><strong>ثبت رخداد:</strong> ورودها، تغییرات حساس و خطاهای مهم ثبت و به‌صورت دوره‌ای بازبینی شوند.</li>
+          <li><strong>پشتیبان‌گیری:</strong> نسخه‌های جداگانه و غیرقابل‌تغییر در برابر دسترسی غیرمجاز نگهداری و بازیابی آزمایش شود.</li>
+          <li><strong>امنیت برنامه‌نویسی:</strong> ورودی‌ها اعتبارسنجی شوند، خروجی‌ها متناسب با زمینه کدگذاری شوند و پرس‌وجوها پارامتری باشند.</li>
+          <li><strong>مدیریت اسرار:</strong> کلید API، رمز پایگاه داده و کلید خصوصی در کد عمومی یا مخزن عمومی قرار نگیرند.</li>
+          <li><strong>برنامه واکنش:</strong> مشخص باشد هنگام رخداد امنیتی چه کسی سرویس را ایمن می‌کند، شواهد را نگه می‌دارد و کاربران را مطلع می‌کند.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>🚨 اگر به حمله یا نفوذ مشکوک شدیم چه کنیم؟</h2>
+        <ol class="detail-list">
+          <li>از واردکردن رمز یا اطلاعات بیشتر در صفحه مشکوک خودداری کن.</li>
+          <li>از یک دستگاه مطمئن، رمز حساب‌های مهم را تغییر بده و نشست‌های فعال ناشناس را خاتمه بده.</li>
+          <li>اگر حساب کاری یا سازمانی است، فوراً موضوع را به مسئول فناوری یا امنیت اطلاع بده.</li>
+          <li>دستگاه یا سرور مشکوک را طبق راهنمای تیم پشتیبانی از شبکه جدا کن؛ شواهد و گزارش‌ها را بی‌دلیل پاک نکن.</li>
+          <li>نسخه پشتیبان را پیش از اطمینان از پاک‌سازی و ایمن‌بودن محیط، روی سامانه آلوده بازنگردان.</li>
+          <li>پس از مهار حادثه، علت اصلی را پیدا کن، اصلاحیه‌ها را نصب کن و دسترسی‌های غیرضروری را ببند.</li>
+        </ol>
+        <div class="simple-note">برای تمرین امنیت، فقط از آزمایشگاه محلی، سامانه شخصی یا محیط آموزشی دارای مجوز روشن استفاده کن. بررسی شبکه یا وب‌سایت دیگران بدون اجازه می‌تواند غیرقانونی و آسیب‌زا باشد.</div>
+      </div>
+
+      <div class="card">
+        <h2>📚 استانداردها و منابع معتبر برای مطالعه بیشتر</h2>
+        <ul class="detail-list">
+          <li><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP Top 10</a> — آشنایی با ریسک‌های مهم امنیت برنامه‌های وب.</li>
+          <li><a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a> — راهنمای دفاعی برای برنامه‌نویسان و مدیران سامانه.</li>
+          <li><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">CISA Secure Our World</a> — اصول پایه حفاظت از حساب‌ها و دستگاه‌ها.</li>
+          <li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST Cybersecurity Framework</a> — چارچوب شناسایی، محافظت، تشخیص، پاسخ و بازیابی.</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="learning" class="section">
       <div class="card">
         <h2>🎓 مسیر پیشنهادی یادگیری شبکه</h2>
@@ -1155,6 +1288,7 @@
       services: 'سرویس‌های اینترنتی',
       troubleshooting: 'عیب‌یابی و کیفیت شبکه',
       safety: 'امنیت و حریم خصوصی',
+      cybersecurity: 'حملات سایبری و انواع Injection',
       learning: 'مسیر یادگیری و منابع'
     };
 
