@@ -1183,116 +1183,28 @@
     </section>
 
 
-    <section id="security-testing" class="section">
-      <div class="card">
-        <h2>🧪 آزمایشگاه ارزیابی امنیت وب‌سایت و شبکه</h2>
-        <p>این بخش برای ارزیابی مقدماتی وب‌سایت، سرور، روتر یا شبکه‌ای است که مالک آن هستی یا مجوز روشن برای بررسی آن داری. هدف، پیدا کردن ضعف‌های پیکربندی و بهترکردن دفاع است.</p>
-        <div class="simple-note"><strong>محدوده مجاز:</strong> فقط دامنه، سرور، روتر و شبکه متعلق به خودت یا محیط آزمایشگاهی دارای مجوز. این صفحه هیچ اسکن یا درخواست شبکه‌ای اجرا نمی‌کند؛ چک‌لیست‌ها خودارزیابی هستند و جای تست تخصصی را نمی‌گیرند.</div>
-      </div>
-      <div class="card" id="liveWebsiteAudit">
-        <h2>🔎 بررسی خودکار امنیت وب‌سایت</h2>
-        <p>آدرس دامنه‌ای را وارد کن که مالک آن هستی یا اجازه ارزیابی‌اش را داری. ابزار، تنظیمات امنیتی قابل مشاهده وب‌سایت را با سرویس عمومی MDN HTTP Observatory بررسی می‌کند.</p>
-        <div class="simple-note"><strong>محدوده بررسی:</strong> این بررسی غیرتهاجمی و محدود به تنظیمات HTTP و سرآیندهای امنیتی است؛ تست نفوذ، بررسی کد، پایگاه داده یا امنیت کامل شبکه نیست. درخواست بررسی به سرویس MDN ارسال می‌شود و نتیجه اسکن ممکن است عمومی باشد. برای هر دامنه حداکثر هر یک دقیقه یک‌بار درخواست تازه بفرست.</div>
-        <label for="liveAuditHost"><strong>آدرس وب‌سایت</strong></label>
-        <input id="liveAuditHost" type="text" inputmode="url" autocomplete="url" placeholder="مثلاً example.com" style="width:100%;box-sizing:border-box;padding:13px 14px;margin:9px 0 12px;border:1px solid var(--card-border);border-radius:12px;background:rgba(5,11,20,.78);color:var(--text);font:inherit;direction:ltr;text-align:left">
-        <button type="button" class="btn-sim" id="liveAuditButton" onclick="runLiveWebsiteAudit()">شروع بررسی امنیت</button>
-        <div id="liveAuditStatus" class="simple-note" role="status" aria-live="polite" style="margin-top:12px">آدرس دامنه را وارد کن و روی «شروع بررسی امنیت» بزن.</div>
-        <div id="liveAuditResult" style="display:none;margin-top:14px"></div>
-        <div class="grid-2" style="margin-top:12px">
-          <div class="detail-card"><strong>ارزیابی TLS و گواهی</strong><p>برای بررسی تخصصی نسخه‌های TLS، زنجیره گواهی و پیکربندی سرور، گزارش SSL Labs را جداگانه باز کن.</p><a id="liveSslLabsLink" href="https://www.ssllabs.com/ssltest/" target="_blank" rel="noopener">باز کردن SSL Labs</a></div>
-          <div class="detail-card"><strong>گزارش جزئیات HTTP</strong><p>پس از دریافت نتیجه، گزارش کامل آزمون‌های MDN از همین بخش قابل باز کردن است.</p><a id="liveMdnLink" href="https://developer.mozilla.org/en-US/observatory/" target="_blank" rel="noopener">باز کردن MDN Observatory</a></div>
+        <section id="security-testing" class="section">
+      <div class="card" id="siteReputationCheck">
+        <h2>🛡️ بررسی امنیت و اعتبار وب‌سایت</h2>
+        <p>آدرس سایت را وارد کن تا وضعیت آن را در پایگاه‌های معتبر شناسایی سایت‌های مخرب و فیشینگ بررسی کنی؛ بدون اینکه لازم باشد ابتدا وارد خود سایت شوی.</p>
+        <div class="simple-note"><strong>روش بررسی:</strong> نتیجه از پایگاه‌های Google Safe Browsing و VirusTotal باز می‌شود. اگر سایتی در فهرست تهدیدها پیدا نشود، این به معنی تضمین امن‌بودن آن نیست؛ سایت‌های تازه‌ساخته یا تهدیدهای ناشناخته ممکن است هنوز گزارش نشده باشند. آدرس واردشده برای این سرویس‌ها ارسال می‌شود؛ لینک‌های خصوصی یا حاوی اطلاعات محرمانه را وارد نکن.</div>
+        <label for="siteReputationInput"><strong>آدرس سایت یا صفحه</strong></label>
+        <input id="siteReputationInput" type="text" inputmode="url" autocomplete="url" placeholder="مثلاً example.com یا https://example.com/page" style="width:100%;box-sizing:border-box;padding:13px 14px;margin:9px 0 12px;border:1px solid var(--card-border);border-radius:12px;background:rgba(5,11,20,.78);color:var(--text);font:inherit;direction:ltr;text-align:left">
+        <button type="button" class="btn-sim" id="siteReputationPrepare" onclick="prepareSiteReputationCheck()">آماده‌سازی بررسی</button>
+        <div id="siteReputationStatus" class="simple-note" role="status" aria-live="polite" style="margin-top:12px">آدرس را وارد کن تا لینک‌های بررسی معتبر آماده شوند.</div>
+        <div id="siteReputationLinks" class="grid-2" style="display:none;margin-top:14px">
+          <div class="detail-card">
+            <strong>Google Safe Browsing</strong>
+            <p>بررسی اینکه گوگل این آدرس را به‌عنوان سایت خطرناک، فیشینگ یا آلوده شناسایی کرده است یا نه.</p>
+            <a id="googleReputationLink" href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">مشاهده نتیجه گوگل</a>
+          </div>
+          <div class="detail-card">
+            <strong>VirusTotal</strong>
+            <p>مقایسه گزارش چندین موتور امنیتی و مشاهده تعداد تشخیص‌های مشکوک یا مخرب.</p>
+            <a id="virusTotalReputationLink" href="https://www.virustotal.com/gui/home/search/" target="_blank" rel="noopener noreferrer">مشاهده گزارش VirusTotal</a>
+          </div>
         </div>
-      </div>
-      <div class="card">
-        <h2>📋 پیش از ارزیابی</h2>
-        <ol class="detail-list">
-          <li><strong>مجوز:</strong> مالک سامانه یا مسئول آن باید محدوده بررسی را تأیید کرده باشد.</li>
-          <li><strong>دامنه کار:</strong> دامنه‌ها، سرورها و بخش‌های مجاز را دقیق مشخص کن.</li>
-          <li><strong>زمان و محدودیت:</strong> زمان بررسی و سامانه‌های حساس را تعیین کن.</li>
-          <li><strong>پشتیبان‌گیری:</strong> پیش از تغییر تنظیمات، نسخه پشتیبان و راه بازگشت آماده باشد.</li>
-          <li><strong>ثبت یافته‌ها:</strong> شرح مشکل، اثر، شدت، راه اصلاح و وضعیت پیگیری را ثبت کن؛ رمز و داده شخصی را در گزارش نیاور.</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h2>🌍 چک‌لیست امنیت وب‌سایت</h2>
-        <p>فقط مواردی را علامت بزن که واقعاً بررسی و تأیید کرده‌ای.</p>
-        <div class="detail-card"><strong>ارتباط امن و دامنه</strong>
-          <label><input type="checkbox" class="audit-check" data-group="web"> تمام صفحات حساس با HTTPS بارگذاری می‌شوند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> گواهی TLS معتبر و منطبق با نام دامنه است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> درخواست‌های HTTP به HTTPS هدایت می‌شوند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> تمدید گواهی و هشدار انقضا برنامه‌ریزی شده است.</label>
-        </div>
-        <div class="detail-card"><strong>ورود و حساب‌های کاربری</strong>
-          <label><input type="checkbox" class="audit-check" data-group="web"> رمز پیش‌فرض مدیر تغییر کرده و دسترسی مدیر محدود است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> برای حساب‌های مهم احراز هویت چندمرحله‌ای فعال است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> کوکی نشست از ویژگی‌های Secure، HttpOnly و SameSite متناسب استفاده می‌کند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> بازیابی رمز، خروج و پایان نشست درست کار می‌کنند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> برای ورود و فرم‌های حساس محدودیت نرخ وجود دارد.</label>
-        </div>
-        <div class="detail-card"><strong>برنامه و داده‌ها</strong>
-          <label><input type="checkbox" class="audit-check" data-group="web"> ورودی‌ها اعتبارسنجی و خروجی‌ها متناسب با محل نمایش کدگذاری می‌شوند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> پرس‌وجوهای پایگاه داده پارامتری و دسترسی حساب برنامه محدود است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> پیام خطا اطلاعات داخلی یا جزئیات حساس را افشا نمی‌کند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> کتابخانه‌ها، افزونه‌ها، CMS و چارچوب‌ها به‌روز هستند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> فایل پشتیبان، تنظیمات و کلیدهای محرمانه در دسترس عمومی نیستند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> سرآیندهای امنیتی مانند CSP بررسی شده‌اند.</label>
-        </div>
-        <div class="detail-card"><strong>عملیات و نگهداری</strong>
-          <label><input type="checkbox" class="audit-check" data-group="web"> رخدادهای مهم ثبت می‌شوند و دسترسی به گزارش‌ها محدود است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> نسخه پشتیبان جداگانه تهیه و بازیابی آن آزمایش شده است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="web"> محیط آزمایش از محیط اصلی و اطلاعات واقعی جداست.</label>
-        </div>
-      </div>
-      <div class="card">
-        <h2>📡 چک‌لیست امنیت شبکه و روتر</h2>
-        <div class="detail-card"><strong>روتر و تجهیزات شبکه</strong>
-          <label><input type="checkbox" class="audit-check" data-group="network"> رمز مدیریت روتر تغییر کرده است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> میان‌افزار روتر و تجهیزات به‌روز است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> مدیریت از راه دور اینترنتی غیرفعال است، مگر با نیاز و حفاظت مشخص.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> سرویس‌ها و قابلیت‌های غیرضروری خاموش‌اند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> تنظیمات DNS روتر و دستگاه‌ها بازبینی شده‌اند.</label>
-        </div>
-        <div class="detail-card"><strong>Wi-Fi و دسترسی کاربران</strong>
-          <label><input type="checkbox" class="audit-check" data-group="network"> شبکه بی‌سیم از WPA2-AES یا WPA3 استفاده می‌کند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> رمز Wi-Fi طولانی و مخصوص همان شبکه است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> WPS در صورت عدم نیاز خاموش است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> شبکه مهمان از دستگاه‌های داخلی جدا شده است.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> فهرست دستگاه‌های متصل بازبینی می‌شود.</label>
-        </div>
-        <div class="detail-card"><strong>پایش و بازیابی</strong>
-          <label><input type="checkbox" class="audit-check" data-group="network"> فایروال فعال است و قواعد آن بازبینی می‌شوند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> نسخه پشتیبان تنظیمات تجهیزات مهم نگهداری می‌شود.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> رخدادهای غیرعادی و هشدارهای امنیتی بررسی می‌شوند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> دستگاه‌های ناشناس یا قدیمی حذف یا ایزوله می‌شوند.</label>
-          <label><input type="checkbox" class="audit-check" data-group="network"> برای قطعی یا دسترسی غیرمجاز، راهکار واکنش مشخص وجود دارد.</label>
-        </div>
-      </div>
-      <div class="card">
-        <h2>📊 نتیجه خودارزیابی</h2>
-        <p>امتیاز فقط نسبت موارد تأییدشده به کل موارد چک‌لیست است؛ این عدد درصد امنیت واقعی یا گواهی ایمنی نیست.</p>
-        <div class="grid-2">
-          <div class="detail-card"><strong>وب‌سایت</strong><div id="webAuditScore">۰ از ۱۸ مورد</div><div class="simple-note" id="webAuditAdvice">هنوز موردی بررسی نشده است.</div></div>
-          <div class="detail-card"><strong>شبکه</strong><div id="networkAuditScore">۰ از ۱۵ مورد</div><div class="simple-note" id="networkAuditAdvice">هنوز موردی بررسی نشده است.</div></div>
-        </div>
-        <button type="button" class="btn-sim" onclick="resetSecurityAudit()">پاک‌کردن تیک‌ها و شروع دوباره</button>
-      </div>
-      <div class="card">
-        <h2>🧰 ابزارها و منابع بررسی مجاز</h2>
-        <div class="grid-2">
-          <div class="detail-card"><strong>مرورگر و Developer Tools</strong><p>برای مشاهده درخواست‌ها، خطاها، کوکی‌ها، گواهی و سرآیندهای پاسخ در وب‌سایت خودت.</p></div>
-          <div class="detail-card"><strong>SSL Labs Server Test</strong><p>گزارش پیکربندی TLS دامنه‌ای که مالک آن هستی یا اجازه بررسی‌اش را داری.</p><a href="https://www.ssllabs.com/ssltest/" target="_blank" rel="noopener">وب‌سایت SSL Labs</a></div>
-          <div class="detail-card"><strong>Mozilla Observatory</strong><p>بررسی برخی سرآیندها و تنظیمات امنیتی وب‌سایت و پیشنهادهای اصلاحی.</p><a href="https://observatory.mozilla.org/" target="_blank" rel="noopener">Mozilla Observatory</a></div>
-          <div class="detail-card"><strong>OWASP Web Security Testing Guide</strong><p>راهنمای ساختاریافته برای طراحی ارزیابی امنیت برنامه وب.</p><a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener">راهنمای OWASP WSTG</a></div>
-          <div class="detail-card"><strong>OWASP ASVS</strong><p>الزامات قابل بررسی برای سنجش امنیت برنامه‌های وب.</p><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">استاندارد OWASP ASVS</a></div>
-          <div class="detail-card"><strong>پنل مدیریت روتر</strong><p>فهرست دستگاه‌های متصل، نسخه میان‌افزار، رمزنگاری Wi-Fi، شبکه مهمان و تنظیمات مدیریت را در روتر خودت بررسی کن.</p></div>
-        </div>
-      </div>
-      <div class="card">
-        <h2>📝 گزارش ارزیابی</h2>
-        <div class="table-wrap"><table><thead><tr><th>عنوان</th><th>چه چیزی ثبت شود؟</th></tr></thead><tbody>
-          <tr><td>شناسه یافته</td><td>شماره یکتا برای پیگیری</td></tr><tr><td>دارایی</td><td>نام سامانه مجاز بررسی‌شده</td></tr><tr><td>شرح</td><td>توضیح مشکل بدون درج رمز یا داده شخصی</td></tr><tr><td>اثر احتمالی</td><td>تأثیر بر محرمانگی، صحت یا دسترس‌پذیری</td></tr><tr><td>شدت</td><td>بحرانی، زیاد، متوسط، کم یا اطلاعاتی</td></tr><tr><td>راهکار</td><td>اقدام اصلاحی و مسئول انجام آن</td></tr><tr><td>بازآزمایی</td><td>تاریخ و نتیجه بررسی پس از اصلاح</td></tr>
-        </tbody></table></div>
-        <div class="simple-note">از آزمون مخرب، فشار زیاد روی سرویس، حدس رمز، استخراج داده، دورزدن ورود یا بررسی سامانه خارج از محدوده مجاز خودداری کن. برای آزمون عمیق‌تر از متخصص امنیت و محیط آزمایشگاهی کنترل‌شده کمک بگیر.</div>
+        <div class="simple-note" style="margin-top:14px">اگر هرکدام از سرویس‌ها هشدار خطر دادند، وارد سایت نشو و اطلاعات شخصی، رمز یا کد تأیید وارد نکن. اگر نتیجه «بدون گزارش» بود، باز هم احتیاط کن و از منبع دریافت لینک مطمئن شو.</div>
       </div>
     </section>
 
@@ -1404,7 +1316,7 @@
       troubleshooting: 'عیب‌یابی و کیفیت شبکه',
       safety: 'امنیت و حریم خصوصی',
       cybersecurity: 'حملات سایبری و انواع Injection',
-      'security-testing': 'آزمایشگاه ارزیابی امنیت',
+      'security-testing': 'بررسی امنیت و اعتبار سایت‌ها',
       learning: 'مسیر یادگیری و منابع'
     };
 
@@ -1480,96 +1392,37 @@
     }
 
 
-    async function runLiveWebsiteAudit() {
-      const input = document.getElementById('liveAuditHost');
-      const button = document.getElementById('liveAuditButton');
-      const status = document.getElementById('liveAuditStatus');
-      const resultBox = document.getElementById('liveAuditResult');
-      const mdnLink = document.getElementById('liveMdnLink');
-      const sslLink = document.getElementById('liveSslLabsLink');
+    function prepareSiteReputationCheck() {
+      const input = document.getElementById('siteReputationInput');
+      const status = document.getElementById('siteReputationStatus');
+      const links = document.getElementById('siteReputationLinks');
       const raw = (input.value || '').trim();
-      resultBox.style.display = 'none';
-      resultBox.textContent = '';
-      let host = '';
+      links.style.display = 'none';
+      let parsed;
       try {
         const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw) ? raw : 'https://' + raw;
-        const parsed = new URL(candidate);
-        host = parsed.hostname.toLowerCase().replace(/\.$/, '');
+        parsed = new URL(candidate);
+        const host = parsed.hostname.toLowerCase();
         if (!['http:', 'https:'].includes(parsed.protocol) || !host || host.length > 253 ||
             host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal') ||
-            /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || !host.includes('.') ||
-            !host.split('.').every(part => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(part))) {
-          throw new Error('لطفاً فقط نام دامنه عمومی و معتبر مثل example.com را وارد کن.');
+            !host.includes('.') || !host.split('.').every(part => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(part))) {
+          throw new Error('یک آدرس عمومی معتبر وارد کن؛ مثل example.com');
+        }
+        if (parsed.username || parsed.password) {
+          throw new Error('آدرسی که نام کاربری یا رمز داخل آن باشد قابل بررسی نیست.');
         }
       } catch (e) {
-        status.textContent = e.message || 'آدرس واردشده معتبر نیست؛ نمونه: example.com';
+        status.textContent = e.message || 'آدرس معتبر نیست. نمونه: example.com';
         return;
       }
-      mdnLink.href = 'https://developer.mozilla.org/en-US/observatory/analyze?host=' + encodeURIComponent(host);
-      sslLink.href = 'https://www.ssllabs.com/ssltest/analyze.html?d=' + encodeURIComponent(host);
-      button.disabled = true;
-      button.textContent = 'در حال بررسی…';
-      status.textContent = 'درخواست بررسی برای ' + host + ' به سرویس MDN ارسال شد. ممکن است آماده‌شدن نتیجه کمی زمان ببرد…';
-      try {
-        const response = await fetch('https://observatory-api.mdn.mozilla.net/api/v2/scan?host=' + encodeURIComponent(host), {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' }
-        });
-        let data = {};
-        try { data = await response.json(); } catch (_) {}
-        if (!response.ok || data.error) {
-          throw new Error(data.message || data.error || ('خطای سرویس: ' + response.status));
-        }
-        if (typeof data.score !== 'number' || !data.grade) {
-          throw new Error('سرویس پاسخ کامل و قابل‌نمایش برنگرداند. گزارش MDN را جداگانه باز کن.');
-        }
-        const grade = String(data.grade);
-        const gradeColor = grade.startsWith('A') ? '#00e676' : grade.startsWith('B') ? '#ffab40' : '#ff5252';
-        const scannedAt = data.scanned_at ? new Date(data.scanned_at).toLocaleString('fa-IR') : 'در پاسخ سرویس مشخص نشده';
-        const safeHost = host.replace(/[&<>"']/g, '');
-        const safeGrade = grade.replace(/[&<>"']/g, '');
-        const detailsUrl = data.details_url || mdnLink.href;
-        resultBox.innerHTML =
-          '<div class="detail-card">' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
-              '<div><strong>نتیجه ارزیابی ' + safeHost + '</strong><div style="font-size:13px;opacity:.8;margin-top:5px">بر اساس آزمون‌های HTTP Observatory</div></div>' +
-              '<div style="font-size:30px;font-weight:800;color:' + gradeColor + '">' + safeGrade + '</div>' +
-            '</div>' +
-            '<div style="font-size:22px;font-weight:700;margin:14px 0">' + data.score + ' امتیاز</div>' +
-            '<div>آزمون‌های موفق: ' + (Number(data.tests_passed) || 0) + ' از ' + (Number(data.tests_quantity) || 0) + '</div>' +
-            '<div>موارد ناموفق: ' + (Number(data.tests_failed) || 0) + '</div>' +
-            '<div style="font-size:12px;opacity:.75;margin-top:9px">زمان گزارش: ' + scannedAt + '</div>' +
-            '<p style="margin-top:12px">این امتیاز فقط نتیجه آزمون‌های Observatory است و به معنی امن‌بودن کامل وب‌سایت نیست.</p>' +
-            '<a href="' + detailsUrl + '" target="_blank" rel="noopener">مشاهده جزئیات آزمون‌ها در MDN</a>' +
-          '</div>';
-        resultBox.style.display = 'block';
-        status.textContent = 'بررسی دریافت شد. برای جزئیات هر آزمون، گزارش کامل MDN را باز کن.';
-      } catch (error) {
-        status.textContent = 'نتوانستم نتیجه را داخل صفحه دریافت کنم: ' + (error.message || 'ارتباط با سرویس برقرار نشد.') + ' ممکن است سرویس موقتاً در دسترس نباشد یا مرورگر درخواست بین‌دامنه‌ای را محدود کرده باشد. لینک گزارش MDN و SSL Labs پایین همین بخش برای ادامه در دسترس‌اند.';
-      } finally {
-        button.disabled = false;
-        button.textContent = 'شروع بررسی امنیت';
-      }
+      const normalized = parsed.href;
+      document.getElementById('googleReputationLink').href =
+        'https://transparencyreport.google.com/safe-browsing/search?url=' + encodeURIComponent(normalized);
+      document.getElementById('virusTotalReputationLink').href =
+        'https://www.virustotal.com/gui/home/search/' + encodeURIComponent(normalized);
+      links.style.display = 'grid';
+      status.textContent = 'لینک‌های بررسی آماده شدند. هر دو گزارش را باز کن و نتیجه‌ها را با هم مقایسه کن؛ «بدون گزارش» تضمین امن‌بودن سایت نیست.';
     }
-
-    function updateSecurityAudit() {
-      const update = (items, scoreId, adviceId) => {
-        const done = items.filter(item => item.checked).length;
-        const percent = items.length ? Math.round(done / items.length * 100) : 0;
-        document.getElementById(scoreId).textContent = done + ' از ' + items.length + ' مورد (' + percent + '٪)';
-        document.getElementById(adviceId).textContent = done === 0 ? 'هنوز موردی بررسی نشده است.' : done === items.length ? 'تمام موارد این چک‌لیست علامت خورده‌اند؛ ارزیابی تخصصی ممکن است ضعف‌های دیگری پیدا کند.' : 'موارد علامت‌نخورده را بررسی و برای اصلاح آن‌ها برنامه‌ریزی کن.';
-      };
-      update([...document.querySelectorAll('.audit-check[data-group="web"]')], 'webAuditScore', 'webAuditAdvice');
-      update([...document.querySelectorAll('.audit-check[data-group="network"]')], 'networkAuditScore', 'networkAuditAdvice');
-    }
-    function resetSecurityAudit() {
-      document.querySelectorAll('.audit-check').forEach(item => { item.checked = false; });
-      updateSecurityAudit();
-    }
-    document.addEventListener('change', event => {
-      if (event.target && event.target.classList.contains('audit-check')) updateSecurityAudit();
-    });
-    updateSecurityAudit();
 
     // Android physical Back: first close transient UI, then return through section history.
     let activeSectionId = 'history';
