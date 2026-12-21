@@ -575,6 +575,7 @@
         <button type="button" class="dropdown-item" data-tab="troubleshooting" onclick="selectTab('troubleshooting')"><span>عیب‌یابی و کیفیت شبکه</span><span class="dropdown-tag">آزمایشگاه</span></button>
         <button type="button" class="dropdown-item" data-tab="safety" onclick="selectTab('safety')"><span>امنیت و حریم خصوصی</span><span class="dropdown-tag">ایمنی</span></button>
         <button type="button" class="dropdown-item" data-tab="cybersecurity" onclick="selectTab('cybersecurity')"><span>حملات سایبری و انواع Injection</span><span class="dropdown-tag">امنیت پیشرفته</span></button>
+        <button type="button" class="dropdown-item" data-tab="security-testing" onclick="selectTab('security-testing')"><span>آزمایشگاه ارزیابی امنیت</span><span class="dropdown-tag">چک‌لیست تعاملی</span></button>
         <button type="button" class="dropdown-item" data-tab="learning" onclick="selectTab('learning')"><span>مسیر یادگیری و منابع</span><span class="dropdown-tag">راهنما</span></button>
 
         <div class="dropdown-group-label">مرجع و آزمایشگاه</div>
@@ -1181,6 +1182,106 @@
       </div>
     </section>
 
+
+    <section id="security-testing" class="section">
+      <div class="card">
+        <h2>🧪 آزمایشگاه ارزیابی امنیت وب‌سایت و شبکه</h2>
+        <p>این بخش برای ارزیابی مقدماتی وب‌سایت، سرور، روتر یا شبکه‌ای است که مالک آن هستی یا مجوز روشن برای بررسی آن داری. هدف، پیدا کردن ضعف‌های پیکربندی و بهترکردن دفاع است.</p>
+        <div class="simple-note"><strong>محدوده مجاز:</strong> فقط دامنه، سرور، روتر و شبکه متعلق به خودت یا محیط آزمایشگاهی دارای مجوز. این صفحه هیچ اسکن یا درخواست شبکه‌ای اجرا نمی‌کند؛ چک‌لیست‌ها خودارزیابی هستند و جای تست تخصصی را نمی‌گیرند.</div>
+      </div>
+      <div class="card">
+        <h2>📋 پیش از ارزیابی</h2>
+        <ol class="detail-list">
+          <li><strong>مجوز:</strong> مالک سامانه یا مسئول آن باید محدوده بررسی را تأیید کرده باشد.</li>
+          <li><strong>دامنه کار:</strong> دامنه‌ها، سرورها و بخش‌های مجاز را دقیق مشخص کن.</li>
+          <li><strong>زمان و محدودیت:</strong> زمان بررسی و سامانه‌های حساس را تعیین کن.</li>
+          <li><strong>پشتیبان‌گیری:</strong> پیش از تغییر تنظیمات، نسخه پشتیبان و راه بازگشت آماده باشد.</li>
+          <li><strong>ثبت یافته‌ها:</strong> شرح مشکل، اثر، شدت، راه اصلاح و وضعیت پیگیری را ثبت کن؛ رمز و داده شخصی را در گزارش نیاور.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>🌍 چک‌لیست امنیت وب‌سایت</h2>
+        <p>فقط مواردی را علامت بزن که واقعاً بررسی و تأیید کرده‌ای.</p>
+        <div class="detail-card"><strong>ارتباط امن و دامنه</strong>
+          <label><input type="checkbox" class="audit-check" data-group="web"> تمام صفحات حساس با HTTPS بارگذاری می‌شوند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> گواهی TLS معتبر و منطبق با نام دامنه است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> درخواست‌های HTTP به HTTPS هدایت می‌شوند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> تمدید گواهی و هشدار انقضا برنامه‌ریزی شده است.</label>
+        </div>
+        <div class="detail-card"><strong>ورود و حساب‌های کاربری</strong>
+          <label><input type="checkbox" class="audit-check" data-group="web"> رمز پیش‌فرض مدیر تغییر کرده و دسترسی مدیر محدود است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> برای حساب‌های مهم احراز هویت چندمرحله‌ای فعال است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> کوکی نشست از ویژگی‌های Secure، HttpOnly و SameSite متناسب استفاده می‌کند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> بازیابی رمز، خروج و پایان نشست درست کار می‌کنند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> برای ورود و فرم‌های حساس محدودیت نرخ وجود دارد.</label>
+        </div>
+        <div class="detail-card"><strong>برنامه و داده‌ها</strong>
+          <label><input type="checkbox" class="audit-check" data-group="web"> ورودی‌ها اعتبارسنجی و خروجی‌ها متناسب با محل نمایش کدگذاری می‌شوند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> پرس‌وجوهای پایگاه داده پارامتری و دسترسی حساب برنامه محدود است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> پیام خطا اطلاعات داخلی یا جزئیات حساس را افشا نمی‌کند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> کتابخانه‌ها، افزونه‌ها، CMS و چارچوب‌ها به‌روز هستند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> فایل پشتیبان، تنظیمات و کلیدهای محرمانه در دسترس عمومی نیستند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> سرآیندهای امنیتی مانند CSP بررسی شده‌اند.</label>
+        </div>
+        <div class="detail-card"><strong>عملیات و نگهداری</strong>
+          <label><input type="checkbox" class="audit-check" data-group="web"> رخدادهای مهم ثبت می‌شوند و دسترسی به گزارش‌ها محدود است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> نسخه پشتیبان جداگانه تهیه و بازیابی آن آزمایش شده است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="web"> محیط آزمایش از محیط اصلی و اطلاعات واقعی جداست.</label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>📡 چک‌لیست امنیت شبکه و روتر</h2>
+        <div class="detail-card"><strong>روتر و تجهیزات شبکه</strong>
+          <label><input type="checkbox" class="audit-check" data-group="network"> رمز مدیریت روتر تغییر کرده است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> میان‌افزار روتر و تجهیزات به‌روز است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> مدیریت از راه دور اینترنتی غیرفعال است، مگر با نیاز و حفاظت مشخص.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> سرویس‌ها و قابلیت‌های غیرضروری خاموش‌اند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> تنظیمات DNS روتر و دستگاه‌ها بازبینی شده‌اند.</label>
+        </div>
+        <div class="detail-card"><strong>Wi-Fi و دسترسی کاربران</strong>
+          <label><input type="checkbox" class="audit-check" data-group="network"> شبکه بی‌سیم از WPA2-AES یا WPA3 استفاده می‌کند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> رمز Wi-Fi طولانی و مخصوص همان شبکه است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> WPS در صورت عدم نیاز خاموش است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> شبکه مهمان از دستگاه‌های داخلی جدا شده است.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> فهرست دستگاه‌های متصل بازبینی می‌شود.</label>
+        </div>
+        <div class="detail-card"><strong>پایش و بازیابی</strong>
+          <label><input type="checkbox" class="audit-check" data-group="network"> فایروال فعال است و قواعد آن بازبینی می‌شوند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> نسخه پشتیبان تنظیمات تجهیزات مهم نگهداری می‌شود.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> رخدادهای غیرعادی و هشدارهای امنیتی بررسی می‌شوند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> دستگاه‌های ناشناس یا قدیمی حذف یا ایزوله می‌شوند.</label>
+          <label><input type="checkbox" class="audit-check" data-group="network"> برای قطعی یا دسترسی غیرمجاز، راهکار واکنش مشخص وجود دارد.</label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>📊 نتیجه خودارزیابی</h2>
+        <p>امتیاز فقط نسبت موارد تأییدشده به کل موارد چک‌لیست است؛ این عدد درصد امنیت واقعی یا گواهی ایمنی نیست.</p>
+        <div class="grid-2">
+          <div class="detail-card"><strong>وب‌سایت</strong><div id="webAuditScore">۰ از ۱۸ مورد</div><div class="simple-note" id="webAuditAdvice">هنوز موردی بررسی نشده است.</div></div>
+          <div class="detail-card"><strong>شبکه</strong><div id="networkAuditScore">۰ از ۱۵ مورد</div><div class="simple-note" id="networkAuditAdvice">هنوز موردی بررسی نشده است.</div></div>
+        </div>
+        <button type="button" class="btn-sim" onclick="resetSecurityAudit()">پاک‌کردن تیک‌ها و شروع دوباره</button>
+      </div>
+      <div class="card">
+        <h2>🧰 ابزارها و منابع بررسی مجاز</h2>
+        <div class="grid-2">
+          <div class="detail-card"><strong>مرورگر و Developer Tools</strong><p>برای مشاهده درخواست‌ها، خطاها، کوکی‌ها، گواهی و سرآیندهای پاسخ در وب‌سایت خودت.</p></div>
+          <div class="detail-card"><strong>SSL Labs Server Test</strong><p>گزارش پیکربندی TLS دامنه‌ای که مالک آن هستی یا اجازه بررسی‌اش را داری.</p><a href="https://www.ssllabs.com/ssltest/" target="_blank" rel="noopener">وب‌سایت SSL Labs</a></div>
+          <div class="detail-card"><strong>Mozilla Observatory</strong><p>بررسی برخی سرآیندها و تنظیمات امنیتی وب‌سایت و پیشنهادهای اصلاحی.</p><a href="https://observatory.mozilla.org/" target="_blank" rel="noopener">Mozilla Observatory</a></div>
+          <div class="detail-card"><strong>OWASP Web Security Testing Guide</strong><p>راهنمای ساختاریافته برای طراحی ارزیابی امنیت برنامه وب.</p><a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener">راهنمای OWASP WSTG</a></div>
+          <div class="detail-card"><strong>OWASP ASVS</strong><p>الزامات قابل بررسی برای سنجش امنیت برنامه‌های وب.</p><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">استاندارد OWASP ASVS</a></div>
+          <div class="detail-card"><strong>پنل مدیریت روتر</strong><p>فهرست دستگاه‌های متصل، نسخه میان‌افزار، رمزنگاری Wi-Fi، شبکه مهمان و تنظیمات مدیریت را در روتر خودت بررسی کن.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>📝 گزارش ارزیابی</h2>
+        <div class="table-wrap"><table><thead><tr><th>عنوان</th><th>چه چیزی ثبت شود؟</th></tr></thead><tbody>
+          <tr><td>شناسه یافته</td><td>شماره یکتا برای پیگیری</td></tr><tr><td>دارایی</td><td>نام سامانه مجاز بررسی‌شده</td></tr><tr><td>شرح</td><td>توضیح مشکل بدون درج رمز یا داده شخصی</td></tr><tr><td>اثر احتمالی</td><td>تأثیر بر محرمانگی، صحت یا دسترس‌پذیری</td></tr><tr><td>شدت</td><td>بحرانی، زیاد، متوسط، کم یا اطلاعاتی</td></tr><tr><td>راهکار</td><td>اقدام اصلاحی و مسئول انجام آن</td></tr><tr><td>بازآزمایی</td><td>تاریخ و نتیجه بررسی پس از اصلاح</td></tr>
+        </tbody></table></div>
+        <div class="simple-note">از آزمون مخرب، فشار زیاد روی سرویس، حدس رمز، استخراج داده، دورزدن ورود یا بررسی سامانه خارج از محدوده مجاز خودداری کن. برای آزمون عمیق‌تر از متخصص امنیت و محیط آزمایشگاهی کنترل‌شده کمک بگیر.</div>
+      </div>
+    </section>
+
     <section id="learning" class="section">
       <div class="card">
         <h2>🎓 مسیر پیشنهادی یادگیری شبکه</h2>
@@ -1289,6 +1390,7 @@
       troubleshooting: 'عیب‌یابی و کیفیت شبکه',
       safety: 'امنیت و حریم خصوصی',
       cybersecurity: 'حملات سایبری و انواع Injection',
+      'security-testing': 'آزمایشگاه ارزیابی امنیت',
       learning: 'مسیر یادگیری و منابع'
     };
 
@@ -1362,6 +1464,26 @@
       simTimers.push(setTimeout(() => { nodes[2].classList.add(mode === 'vpn' ? 'vpn-step' : 'active-step'); log.textContent += '\\n' + messages[2]; }, 950));
       simTimers.push(setTimeout(() => { nodes[3].classList.add('active-step'); log.textContent += '\\n' + messages[3]; }, 1450));
     }
+
+
+    function updateSecurityAudit() {
+      const update = (items, scoreId, adviceId) => {
+        const done = items.filter(item => item.checked).length;
+        const percent = items.length ? Math.round(done / items.length * 100) : 0;
+        document.getElementById(scoreId).textContent = done + ' از ' + items.length + ' مورد (' + percent + '٪)';
+        document.getElementById(adviceId).textContent = done === 0 ? 'هنوز موردی بررسی نشده است.' : done === items.length ? 'تمام موارد این چک‌لیست علامت خورده‌اند؛ ارزیابی تخصصی ممکن است ضعف‌های دیگری پیدا کند.' : 'موارد علامت‌نخورده را بررسی و برای اصلاح آن‌ها برنامه‌ریزی کن.';
+      };
+      update([...document.querySelectorAll('.audit-check[data-group="web"]')], 'webAuditScore', 'webAuditAdvice');
+      update([...document.querySelectorAll('.audit-check[data-group="network"]')], 'networkAuditScore', 'networkAuditAdvice');
+    }
+    function resetSecurityAudit() {
+      document.querySelectorAll('.audit-check').forEach(item => { item.checked = false; });
+      updateSecurityAudit();
+    }
+    document.addEventListener('change', event => {
+      if (event.target && event.target.classList.contains('audit-check')) updateSecurityAudit();
+    });
+    updateSecurityAudit();
 
     // Android physical Back: first close transient UI, then return through section history.
     let activeSectionId = 'history';
